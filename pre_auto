@@ -1,0 +1,3033 @@
+-- create table healthcare.stg_hc_raw
+-- select Hospital_Name,  Site_Type, Site_Category, Full_Address, raw_address_Line1, raw_address_Line2,City_Town, state, zipcode, Region, Country, Location_Type, raw_Company_Phone_1, raw_Company_Phone_2, Company_Phone_1, Company_Phone_1_flag, Company_Phone_2, Company_Phone_2_flag, raw_Company_fax_number, Company_fax_number, Company_fax_number_flag, Website_Url, raw_Company_Email, Company_Email, Company_Email_flag, Google_Industry, clinic_hospital_available_hours, Clinic_Hospital_Reviews, Clinic_Hospital_Star_Rating, Clinic_Hospital_Star_Rating_range, Linkedin_Url, Facebook_Url, instagram_url, Youtube_url, X_Url, Employee_Size, Employee_Range, Revenue_Size, Revenue_Range, Provider_Name, Provider_Type, provider_Region, Bed_Count, Bed_Count_Range, Critical_Care_Beds, critical_care_beds_range, Theatres_Count, Theatres_Count_range, Emergency_Department, Maternity_Services, Specialist_Services, Parking_Spaces, parking_spaces_range, Helipad_Flag, Incorporated_Date, Entity_Registration_Number, Entity_Registration_Body, Vat_Number, Full_Name, First_Name, Last_Name, middle_Name, Professional_Type, Role_Title, role_title_level, role_title_priority, role_title_function, Speciality, Registration_Number, Registration_Body, License_Status, Registration_Valid_Till, person_phone, raw_Email_Work, Email_Work, Email_Work_flag, linkedin_Url_1, taxonomy_code, license_number, Years_Of_Experience, Years_Of_Experience_range, Sub_Specialties, Clinical_Interests, Academic_Affiliations, Language_Known, Year_Completed, Qualification, Professional_Memberships, Doctor_Reviews, Doctor_Star_Rating, Doctor_Star_Rating_range, Appointment_Number, Source_Link, clinic_hospital_opening_hours, clinic_hospital_closing_hours, flag, Company_Phone_1_dnc, Company_Phone_2_dnc,company_mailable_flag, company_exclude_flag, people_exclude_flag, src_tag, index_flag, people_only_flag, company_rank, raw_company_rank, people_rank, raw_people_rank, professional_flag, executive_flag, care_home_flag, hospital_flag, clinic_flag, Cardiology_flag from healthcare.hc_raw limit 0;
+
+select * from INFY_ANALYSIS.TOP50GR1101;-- 226
+select * from INFY_ANALYSIS.FINALLISTRAW_1101 ;-- 3,546
+select * from INFY_ANALYSIS.PYCHO_HC_1101;-- 5,961
+
+
+select * from healthcare.stg_hc_raw;
+
+insert into healthcare.stg_hc_raw(Hospital_Name, Site_Type, Site_Category, Full_Address, raw_address_Line1, 
+raw_address_Line2, City_Town, state, zipcode, Region, Country, Location_Type, raw_Company_Phone_1, raw_Company_Phone_2,
+Website_Url, raw_Company_Email, Google_Industry, clinic_hospital_available_hours, Clinic_Hospital_Reviews,
+Clinic_Hospital_Star_Rating,Linkedin_Url, Facebook_Url, X_Url, Employee_Size, Employee_Range,
+Revenue_Size, Revenue_Range, Provider_Name, Provider_Type, provider_Region, Bed_Count, Critical_Care_Beds,  
+Theatres_Count, Emergency_Department, Maternity_Services, Specialist_Services, Parking_Spaces, Helipad_Flag,
+Incorporated_Date, Entity_Registration_Number, Vat_Number, Full_Name, First_Name, 
+Last_Name,Professional_Type, Role_Title, Speciality, Registration_Number, Registration_Body, 
+License_Status, Registration_Valid_Till,raw_Email_Work, linkedin_Url_1,
+Years_Of_Experience, Sub_Specialties, Clinical_Interests, Academic_Affiliations, Language_Known, Year_Completed,
+Qualification, Professional_Memberships, Doctor_Reviews, Doctor_Star_Rating, Appointment_Number, Source_Link, src_tag)
+select Hospital_Name, Site_Type, Site_Category, Full_Address, address_Line1, address_Line2, City_Town, STATE,zipcode, 
+Region,Country, Location_Type, Company_Phone_1, Company_Phone_2, Website_Url, Company_Email, Google_Industry,  Clinic_Hospital_Opening_Hours , 
+Clinic_Hospital_Reviews, Clinic_Hospital_Star_Rating, Linkedin_Url, Facebook_Url, X_Url, Employee_Size, Employee_Range,Revenue_Size, Revenue_Range, 
+Provider_Name_Trust_Group_Name_,Provider_Type_Nhs_Trust_Foundation_Trust_Independent_, Region_Nhs_England_Region_E_G_London_Midlands_Etc_, 
+Bed_Count_Total_Available_Beds_, Critical_Care_Beds_Nullable_, Theatres_Count_Nullable_, Emergency_Department_Y_N_, Maternity_Services_Y_N_,
+Specialist_Services, Parking_Spaces, Helipad_Flag, Incorporated_Date, Companies_House_Number,
+Vat_Number,Full_Name, First_Name, Last_Name, Professional_Type, Role_Title, 
+Speciality, Registration_Number, Registration_Body, License_Status, Registration_Valid_Till, Email_Work, linkedin_Url_1, 
+Years_Of_Experience, Sub_Specialties, Clinical_Interests,Academic_Affiliations_Nullable_University_Honorary_Posts_, Language_Known, 
+Year_Completed, Qualification, Professional_Memberships, Doctor_Reviews ,Doctor_Star_Rating,Appointment_Number,Source_Link,"TOP50GR"
+from INFY_ANALYSIS.TOP50GR1101;
+
+
+insert into healthcare.stg_hc_raw(Hospital_Name, Site_Type, Site_Category, Full_Address, raw_address_Line1, 
+raw_address_Line2, City_Town, state, zipcode, Region, Country, Location_Type, raw_Company_Phone_1, raw_Company_Phone_2,
+Website_Url, raw_Company_Email, Google_Industry, clinic_hospital_available_hours, Clinic_Hospital_Reviews,
+Clinic_Hospital_Star_Rating,Linkedin_Url, Facebook_Url, X_Url, Employee_Size, Employee_Range,
+Revenue_Size, Revenue_Range, Provider_Name, Provider_Type, provider_Region, Bed_Count, Critical_Care_Beds,  
+Theatres_Count, Emergency_Department, Maternity_Services, Specialist_Services, Parking_Spaces, Helipad_Flag,
+Incorporated_Date, Entity_Registration_Number, Vat_Number, Full_Name, First_Name, 
+Last_Name,Professional_Type, Role_Title, Speciality, Registration_Number, Registration_Body, 
+License_Status, Registration_Valid_Till,raw_Email_Work, linkedin_Url_1,
+Years_Of_Experience, Sub_Specialties, Clinical_Interests, Academic_Affiliations, Language_Known, Year_Completed,
+Qualification, Professional_Memberships, Doctor_Reviews, Doctor_Star_Rating, Appointment_Number, Source_Link, src_tag)
+select Hospital_Name, Site_Type, Site_Category, Full_Address, address_Line1, address_Line2, City_Town, STATE,zipcode, 
+Region,Country, Location_Type, CompanyPhone_1, Company_Phone_2, Website_Url, Company_Email, Google_Industry,  Clinic_HospitaLOpeningHours , 
+Clinic_Hospital_Reviews, Clinic_Hospital_Star_Rating, Linkedin_Url, Facebook_Url, X_Url, Employee_Size, Employee_Range,Revenue_Size, Revenue_Range, 
+Provider_Name_Trust_Group_Name_,Provider_Type_Nhs_Trust_Foundation_Trust_Independent_, Region_Nhs_England_Region_E_G_London_Midlands_Etc_, 
+Bed_Count_Total_Available_Beds_, Critical_Care_Beds_Nullable_, Theatres_Count_Nullable_, Emergency_Department_Y_N_, Maternity_Services_Y_N_,
+Specialist_Services, Parking_Spaces, Helipad_Flag, Incorporated_Date, Companies_House_Number,
+Vat_Number,Full_Name, First_Name, Last_Name, Professional_Type, Role_Title, 
+Speciality, Registration_Number, Registration_Body, License_Status, Registration_Valid_Till, Email_Work, linkedin_Url_1, 
+Years_Of_Experience, Sub_Specialties, Clinical_Interests,Academic_Affiliations_Nullable_University_Honorary_Posts_, Language_Known, 
+Year_Completed, Qualification, Professional_Memberships, Doctor_Reviews ,Doctor_Star_Rating,Appointment_Number,Source_Link,"FNL_LST_RAW"
+from INFY_ANALYSIS.FINALLISTRAW_1101;
+
+
+insert into healthcare.stg_hc_raw(Hospital_Name, Site_Type, Site_Category, Full_Address, raw_address_Line1, 
+raw_address_Line2, City_Town, state, zipcode, Region, Country, Location_Type, raw_Company_Phone_1, raw_Company_Phone_2,
+Website_Url, raw_Company_Email, Google_Industry, clinic_hospital_available_hours, Clinic_Hospital_Reviews,
+Clinic_Hospital_Star_Rating,Linkedin_Url, Facebook_Url, X_Url, Employee_Size, Employee_Range,
+Revenue_Size, Revenue_Range, Provider_Name, Provider_Type, provider_Region, Bed_Count, Critical_Care_Beds,  
+Theatres_Count, Emergency_Department, Maternity_Services, Specialist_Services, Parking_Spaces, Helipad_Flag,
+Incorporated_Date, Entity_Registration_Number, Vat_Number, Full_Name, First_Name, 
+Last_Name,Professional_Type, Role_Title, Speciality, Registration_Number, Registration_Body, 
+License_Status, Registration_Valid_Till,raw_Email_Work, linkedin_Url_1,
+Years_Of_Experience, Sub_Specialties, Clinical_Interests, Academic_Affiliations, Language_Known, Year_Completed,
+Qualification, Professional_Memberships, Doctor_Reviews, Doctor_Star_Rating, Appointment_Number, Source_Link, src_tag)
+select Hospital_Name, Site_Type, Site_Category, Full_Address, address_Line1, address_Line2, City_Town, STATE,zipcode, 
+Region,Country, Location_Type, Company_Phone_1, Company_Phone_2, Website_Url, Company_Email, Google_Industry,  Clinic_HospitaLOpeningHours , 
+Clinic_Hospital_Reviews, Clinic_Hospital_Star_Rating, Linkedin_Url, Facebook_Url, X_Url, Employee_Size, Employee_Range,Revenue_Size, Revenue_Range, 
+Provider_Name_Trust_Group_Name_,Provider_Type_Nhs_Trust_Foundation_Trust_Independent_, Region_Nhs_England_Region_E_G_London_Midlands_Etc_, 
+Bed_Count_Total_Available_Beds_, Critical_Care_Beds_Nullable_, Theatres_Count_Nullable_, Emergency_Department_Y_N_, Maternity_Services_Y_N_,
+Specialist_Services, Parking_Spaces, Helipad_Flag, Incorporated_Date, Companies_House_Number,
+Vat_Number,Full_Name, First_Name, Last_Name, Professional_Type, Role_Title, 
+Speciality, Registration_Number, Registration_Body, License_Status, Registration_Valid_Till, Email_Work, linkedin_Url_1, 
+Years_Of_Experience, Sub_Specialties, Clinical_Interests,Academic_Affiliations_Nullable_University_Honorary_Posts_, Language_Known, 
+Year_Completed, Qualification, Professional_Memberships, Doctor_Reviews ,Doctor_Star_Rating,AppointmentNumber,Source_Link,"PSYCHO"
+from INFY_ANALYSIS.PYCHO_HC_1101;
+
+
+
+UPDATE healthcare.stg_hc_raw SET Hospital_Name= NULLIF(TRIM(REPLACE(REPLACE(Hospital_Name, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Site_Type= NULLIF(TRIM(REPLACE(REPLACE(Site_Type, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Site_Category= NULLIF(TRIM(REPLACE(REPLACE(Site_Category, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Full_Address= NULLIF(TRIM(REPLACE(REPLACE(Full_Address, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET raw_address_Line1= NULLIF(TRIM(REPLACE(REPLACE(raw_address_Line1, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET raw_address_Line2= NULLIF(TRIM(REPLACE(REPLACE(raw_address_Line2, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET City_Town= NULLIF(TRIM(REPLACE(REPLACE(City_Town, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET state= NULLIF(TRIM(REPLACE(REPLACE(state, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET zipcode= NULLIF(TRIM(REPLACE(REPLACE(zipcode, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Region= NULLIF(TRIM(REPLACE(REPLACE(Region, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Country= NULLIF(TRIM(REPLACE(REPLACE(Country, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Location_Type= NULLIF(TRIM(REPLACE(REPLACE(Location_Type, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET raw_Company_Phone_1= NULLIF(TRIM(REPLACE(REPLACE(raw_Company_Phone_1, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET raw_Company_Phone_2= NULLIF(TRIM(REPLACE(REPLACE(raw_Company_Phone_2, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Website_Url= NULLIF(TRIM(REPLACE(REPLACE(Website_Url, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET raw_Company_Email= NULLIF(TRIM(REPLACE(REPLACE(raw_Company_Email, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Google_Industry= NULLIF(TRIM(REPLACE(REPLACE(Google_Industry, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET clinic_hospital_available_hours= NULLIF(TRIM(REPLACE(REPLACE(clinic_hospital_available_hours, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Clinic_Hospital_Reviews= NULLIF(TRIM(REPLACE(REPLACE(Clinic_Hospital_Reviews, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Clinic_Hospital_Star_Rating= NULLIF(TRIM(REPLACE(REPLACE(Clinic_Hospital_Star_Rating, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Linkedin_Url= NULLIF(TRIM(REPLACE(REPLACE(Linkedin_Url, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Facebook_Url= NULLIF(TRIM(REPLACE(REPLACE(Facebook_Url, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET X_Url= NULLIF(TRIM(REPLACE(REPLACE(X_Url, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Employee_Size= NULLIF(TRIM(REPLACE(REPLACE(Employee_Size, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Employee_Range= NULLIF(TRIM(REPLACE(REPLACE(Employee_Range, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Revenue_Size= NULLIF(TRIM(REPLACE(REPLACE(Revenue_Size, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Revenue_Range= NULLIF(TRIM(REPLACE(REPLACE(Revenue_Range, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Provider_Name= NULLIF(TRIM(REPLACE(REPLACE(Provider_Name, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Provider_Type= NULLIF(TRIM(REPLACE(REPLACE(Provider_Type, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET provider_Region= NULLIF(TRIM(REPLACE(REPLACE(provider_Region, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Bed_Count= NULLIF(TRIM(REPLACE(REPLACE(Bed_Count, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Critical_Care_Beds= NULLIF(TRIM(REPLACE(REPLACE(Critical_Care_Beds, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Theatres_Count= NULLIF(TRIM(REPLACE(REPLACE(Theatres_Count, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Emergency_Department= NULLIF(TRIM(REPLACE(REPLACE(Emergency_Department, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Maternity_Services= NULLIF(TRIM(REPLACE(REPLACE(Maternity_Services, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Specialist_Services= NULLIF(TRIM(REPLACE(REPLACE(Specialist_Services, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Parking_Spaces= NULLIF(TRIM(REPLACE(REPLACE(Parking_Spaces, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Helipad_Flag= NULLIF(TRIM(REPLACE(REPLACE(Helipad_Flag, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Incorporated_Date= NULLIF(TRIM(REPLACE(REPLACE(Incorporated_Date, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Entity_Registration_Number= NULLIF(TRIM(REPLACE(REPLACE(Entity_Registration_Number, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Vat_Number= NULLIF(TRIM(REPLACE(REPLACE(Vat_Number, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Full_Name= NULLIF(TRIM(REPLACE(REPLACE(Full_Name, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET First_Name= NULLIF(TRIM(REPLACE(REPLACE(First_Name, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Last_Name= NULLIF(TRIM(REPLACE(REPLACE(Last_Name, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Professional_Type= NULLIF(TRIM(REPLACE(REPLACE(Professional_Type, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Role_Title= NULLIF(TRIM(REPLACE(REPLACE(Role_Title, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Speciality= NULLIF(TRIM(REPLACE(REPLACE(Speciality, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Registration_Number= NULLIF(TRIM(REPLACE(REPLACE(Registration_Number, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Registration_Body= NULLIF(TRIM(REPLACE(REPLACE(Registration_Body, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET License_Status= NULLIF(TRIM(REPLACE(REPLACE(License_Status, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Registration_Valid_Till= NULLIF(TRIM(REPLACE(REPLACE(Registration_Valid_Till, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET raw_Email_Work= NULLIF(TRIM(REPLACE(REPLACE(raw_Email_Work, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET linkedin_Url_1= NULLIF(TRIM(REPLACE(REPLACE(linkedin_Url_1, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Years_Of_Experience= NULLIF(TRIM(REPLACE(REPLACE(Years_Of_Experience, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Sub_Specialties= NULLIF(TRIM(REPLACE(REPLACE(Sub_Specialties, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Clinical_Interests= NULLIF(TRIM(REPLACE(REPLACE(Clinical_Interests, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Academic_Affiliations= NULLIF(TRIM(REPLACE(REPLACE(Academic_Affiliations, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Language_Known= NULLIF(TRIM(REPLACE(REPLACE(Language_Known, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Year_Completed= NULLIF(TRIM(REPLACE(REPLACE(Year_Completed, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Qualification= NULLIF(TRIM(REPLACE(REPLACE(Qualification, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Professional_Memberships= NULLIF(TRIM(REPLACE(REPLACE(Professional_Memberships, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Doctor_Reviews= NULLIF(TRIM(REPLACE(REPLACE(Doctor_Reviews, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Doctor_Star_Rating= NULLIF(TRIM(REPLACE(REPLACE(Doctor_Star_Rating, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Appointment_Number= NULLIF(TRIM(REPLACE(REPLACE(Appointment_Number, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET Source_Link= NULLIF(TRIM(REPLACE(REPLACE(Source_Link, '\r', ''), '\n', '')), '');
+UPDATE healthcare.stg_hc_raw SET src_tag= NULLIF(TRIM(REPLACE(REPLACE(src_tag, '\r', ''), '\n', '')), '');
+
+
+
+
+/********************************/
+
+select * from healthcare.stg_hc_raw;
+
+update healthcare.stg_hc_raw
+set Hospital_Name=infy_source.cname_cleaning(Hospital_Name)
+where Hospital_Name is not null ;
+
+update healthcare.stg_hc_raw
+set Full_Address=nullif(concat_ws(",",raw_address_Line1,raw_address_Line2),"")
+where Full_Address is null and ( raw_address_Line1 is not null or raw_address_Line2 is not null )
+
+update healthcare.stg_hc_raw
+set Address_Line1=substring_index(Full_Address,",",1)
+where Full_Address like "%,%"
+and char_length(Full_Address)-char_length(replace(Full_Address,",",""))=1;
+ 
+update healthcare.stg_hc_raw
+set Address_Line2=substring_index(Full_Address,",",-1)
+where Full_Address like "%,%"
+and char_length(Full_Address)-char_length(replace(Full_Address,",",""))=1;
+ 
+update  healthcare.stg_hc_raw
+set Address_Line1=substring_index(Full_Address,",",2),Address_Line2=substring_index(substring_index(Full_Address,",",3),",",-1)
+where Full_Address like "%,%"
+and char_length(Full_Address)-char_length(replace(Full_Address,",",""))=2;
+ 
+update healthcare.stg_hc_raw
+set Address_Line1=substring_index(Full_Address,",",3)
+where Full_Address like "%,%"
+and char_length(Full_Address)-char_length(replace(Full_Address,",",""))=3;
+ 
+update healthcare.stg_hc_raw 
+set Address_Line1=substring_index(Full_Address,",",3)
+where  Full_Address like "%,%"
+and char_length(Full_Address)-char_length(replace(Full_Address,",",""))>=4;
+ 
+update healthcare.stg_hc_raw
+set Address_Line2=substring_index(substring_index(Address_Line1,",",3),",",-1),Address_Line1=substring_index(Address_Line1,",",2)
+where Address_Line1 like "%,%"
+and char_length(Address_Line1)-char_length(replace(Address_Line1,",",""))=2;
+ 
+update healthcare.stg_hc_raw
+set Address_Line2=substring_index(substring_index(Address_Line1,",",2),",",-1),Address_Line1=substring_index(Address_Line1,",",1)
+where Address_Line1 like "%,%" and Address_Line2 is null 
+and char_length(Address_Line1)-char_length(replace(Address_Line1,",",""))=1;
+
+update healthcare.stg_hc_raw
+set Address_Line1=Full_Address
+where Address_Line1 is null and Full_Address not like "%,%";
+
+
+update healthcare.stg_hc_raw
+set Address_Line2=null 
+where locate(zipcode,Address_Line2);
+
+update healthcare.stg_hc_raw
+set Address_Line2=null 
+where  Address_Line2="United Kingdom";
+
+update healthcare.stg_hc_raw
+set Address_Line2=null 
+where  Address_Line2="Uk";
+
+
+update healthcare.stg_hc_raw
+set Address_Line2=infy_source.address_cleaning(Address_Line2)
+where Address_Line2 is not null ;
+
+update healthcare.stg_hc_raw
+set Address_Line2=null
+where Address_Line2 like "f-%|%";
+
+update healthcare.stg_hc_raw
+set Address_Line2=null
+WHERE REGEXP_LIKE(Address_Line2, '[A-Z]{1,2}[0-9]{1,2}[A-Z]?[ ]?[0-9][A-Z]{2}');
+
+
+update healthcare.stg_hc_raw
+set Address_Line1=infy_source.address_cleaning(Address_Line1)
+where Address_Line1 is not null ;
+
+update healthcare.stg_hc_raw
+set Address_Line1=nullif(trim(substring(Address_Line1,1,instr(Address_Line1,SUBSTRING_INDEX(Address_Line1," ",-3))-1)),"")
+WHERE REGEXP_LIKE(Address_Line1, '[A-Z]{1,2}[0-9]{1,2}[A-Z]?[ ]?[0-9][A-Z]{2}')
+
+update healthcare.stg_hc_raw
+set Address_Line2=substring_index(substring_index(Address_Line1,",",2),",",-1),Address_Line1=substring_index(Address_Line1,",",1)
+where Address_Line1 like "%,%" and Address_Line2 is null 
+and char_length(Address_Line1)-char_length(replace(Address_Line1,",",""))=1;
+
+
+update healthcare.stg_hc_raw
+set Address_Line2=null 
+where locate(zipcode,Address_Line2);
+
+update healthcare.stg_hc_raw
+set Address_Line2=null 
+where  Address_Line2="United Kingdom";
+
+update healthcare.stg_hc_raw
+set Address_Line2=null 
+where  Address_Line2="Uk";
+
+update healthcare.stg_hc_raw
+set Address_Line2=infy_source.address_cleaning(Address_Line2)
+where Address_Line2 IS not null ;
+
+select * from healthcare.stg_hc_raw 
+where Address_Line2 like "F-%|%";
+
+update healthcare.stg_hc_raw 
+set Address_Line2=null
+where Address_Line2 like "f-%|%";
+
+update healthcare.stg_hc_raw
+set Address_Line2=null
+WHERE REGEXP_LIKE(Address_Line2, '[A-Z]{1,2}[0-9]{1,2}[A-Z]?[ ]?[0-9][A-Z]{2}');
+
+
+
+select Address_Line1,substring_index(Address_Line1,"|",1) from infy_analysis.hc_raw_0401  
+where Address_Line1 like "f-%|%";
+
+update healthcare.stg_hc_raw 
+set Address_Line1=substring_index(Address_Line1,"|",-1)
+where Address_Line1 like "f-%|%";
+
+update healthcare.stg_hc_raw 
+set Address_Line1=null,Address_Line2=null
+where substring_index(Address_Line1,"|",1)="f-town"
+
+
+select * from healthcare.stg_hc_raw 
+where Address_Line1 like "F-%|%";
+
+
+
+
+UPDATE healthcare.stg_hc_raw 
+SET Address_Line1 = NULL
+WHERE  TRIM(LOWER(Address_Line1)) IN ('na', 'n/a', '-', '.', 'null');
+ 
+UPDATE healthcare.stg_hc_raw 
+SET Address_Line2 = NULL
+WHERE  TRIM(LOWER(Address_Line2)) IN ('na', 'n/a', '-', '.', 'null');
+
+
+update healthcare.stg_hc_raw 
+set Address_Line1=Address_Line2,Address_Line2=null
+where Address_Line1 is null and Address_Line2 is not null;
+ 
+update healthcare.stg_hc_raw 
+set Address_Line1=Address_Line2,Address_Line2=null
+where Address_Line1 is null and Address_Line2 is not null;
+ 
+ 
+ 
+update healthcare.stg_hc_raw  
+set Address_Line2=null
+where Address_Line1=Address_Line2;
+ 
+ 
+update healthcare.stg_hc_raw 
+set Address_Line2=null
+where Address_Line1=Address_Line2;
+
+ 
+ 
+update healthcare.stg_hc_raw 
+set Address_Line1=concat_ws(" ",Address_Line1,Address_Line2) ,Address_Line2 =null
+where length(Address_Line1)<5 and Address_Line2 is not null  ;
+ 
+ 
+update healthcare.stg_hc_raw  
+set Address_Line2=null
+where Address_Line1=Address_Line2;
+ 
+ 
+update healthcare.stg_hc_raw 
+set Address_Line2=null
+where Address_Line1=Address_Line2;
+
+ 
+update healthcare.stg_hc_raw 
+set zipcode=infy_source.post_code_cleaning(zipcode)
+where zipcode is not null ;
+
+
+-- 
+-- create table infy_analysis.hc_raw_0401_v3 as 
+-- select * from infy_analysis.hc_raw_0401 ;
+
+
+select * from healthcare.stg_hc_raw 
+where zipcode like "f-%|%" and country  in ("England", "Northern Ireland", "Scotland", "Wales");
+
+
+select * from healthcare.stg_hc_raw 
+where zipcode like "f-%|%" and country not in ("England", "Northern Ireland", "Scotland", "Wales");
+
+
+select distinct COUNTRY from healthcare.stg_hc_raw ;
+
+update healthcare.stg_hc_raw 
+set zipcode=SUBSTRING_INDEX(zipcode,"|",-1)
+where zipcode like "f-%|%" and country not in ("England", "Northern Ireland", "Scotland", "Wales");
+
+
+
+
+update healthcare.stg_hc_raw  a 
+join infy_source.ref_geographic_dim_full b 
+on a.zipcode=b.postcode
+set a.City_Town=b.posttown ,
+a.state=b.county ,
+a.Country=b.country 
+where b.dup_rank1 is not null
+and b.status is null ;
+
+
+
+update healthcare.stg_hc_raw 
+set flag=6
+where zipcode not in (select postcode from infy_source.ref_geographic_dim_full
+where dup_rank1 is not null and status is null);
+
+update healthcare.stg_hc_raw  a 
+join infy_source.ref_geographic_dim b 
+on SUBSTRING_INDEX(a.zipcode," ",1)=b.outcode
+set a.City_Town=b.town ,
+a.state=b.county ,
+a.Country=b.country ,a.flag=4
+where a.flag=6 and  b.active_ind="Y" and b.shared_flag is null ;
+
+
+
+-- update infy_analysis.hc_raw_0401
+-- set zipcode=substring_index(zipcode,"|",-1)
+-- where zipcode  like "f-%|%" and Country= "Germany";
+-- 
+-- select zipcode,substring_index(zipcode,"|",-1) from infy_analysis.hc_raw_0401
+-- where zipcode  like "f-%|%" and Country= "Germany";
+-- 
+
+
+update healthcare.stg_hc_raw  a 
+join infy_source.ref_geographic_dim b 
+on SUBSTRING_INDEX(a.zipcode," ",1)=b.outcode
+set a.region=b.region 
+where b.active_ind="Y" and b.shared_flag is null 
+
+select distinct region COLLATE utf8mb4_bin  from healthcare.stg_hc_raw a 
+where country  in ("England", "Northern Ireland", "Scotland", "Wales") and not exists (select 1 from infy_source.ref_geographic_dim b where a.region=b.region);
+
+update  healthcare.stg_hc_raw a 
+set region=null
+where region is not null and country in ("England", "Northern Ireland", "Scotland", "Wales")
+and not exists (select 1 from infy_source.ref_geographic_dim b where a.region=b.region);
+
+select distinct region COLLATE utf8mb4_bin  from healthcare.stg_hc_raw;
+
+
+select distinct Location_Type COLLATE utf8mb4_bin  from healthcare.stg_hc_raw;
+
+
+update healthcare.stg_hc_raw
+set Location_Type="Branch"
+where Location_Type COLLATE utf8mb4_bin in ("branch");
+
+
+
+
+update healthcare.stg_hc_raw
+set raw_Company_Phone_1=infy_source.phone_cleaning(raw_Company_Phone_1)
+where raw_Company_Phone_1 is not null and country in ("England", "Northern Ireland", "Scotland", "Wales");
+
+select * from healthcare.stg_hc_raw
+where raw_Company_Phone_1 like "f-%|%";
+
+update healthcare.stg_hc_raw
+set raw_Company_Phone_1=null 
+where raw_Company_Phone_1 like "f-%|%";
+
+
+-- update infy_analysis.hc_raw_0401 
+-- set raw_Company_Phone_1=SUBSTRING_INDEX(raw_Company_Phone_1,"|",-1)
+-- where raw_Company_Phone_1 like "f-%|%";
+
+
+
+
+update healthcare.stg_hc_raw
+set raw_Company_Phone_2=infy_source.phone_cleaning(raw_Company_Phone_2)
+where raw_Company_Phone_2 is not null and country in ("England", "Northern Ireland", "Scotland", "Wales");
+
+select * from healthcare.stg_hc_raw
+where raw_Company_Phone_2 like "f-%|%";
+
+-- update infy_analysis.hc_raw_0401 
+-- set raw_Company_Phone_2=SUBSTRING_INDEX(raw_Company_Phone_2,"|",-1)
+-- where raw_Company_Phone_2 like "f-%|%";
+
+
+update  healthcare.stg_hc_raw
+set Website_Url=infy_source.domain_cleaning(Website_Url)
+where Website_Url is not null ;
+
+
+select * from healthcare.stg_hc_raw 
+where Website_Url like "f-%|%";
+
+
+update  healthcare.stg_hc_raw
+set Website_Url=null 
+where Website_Url like "f-%|%";
+
+
+select distinct raw_Company_Email  from healthcare.stg_hc_raw;
+
+
+select * from healthcare.stg_hc_raw
+where raw_Company_Email not like "%@%" ;
+
+update healthcare.stg_hc_raw
+set raw_Company_Email=null
+where raw_Company_Email not like "%@%" ;
+
+select Google_Industry,count(*) from healthcare.stg_hc_raw
+group by Google_Industry ;
+
+
+
+
+update healthcare.stg_hc_raw
+set clinic_hospital_available_hours=regexp_replace(clinic_hospital_available_hours, '^\\s+', '')
+where clinic_hospital_available_hours is not null ;
+
+
+update healthcare.stg_hc_raw
+set clinic_hospital_available_hours=TRIM(
+        REPLACE(
+        REPLACE(
+        REPLACE(
+        REPLACE(
+        REPLACE(
+        REPLACE(
+            clinic_hospital_available_hours,
+            'â€¯', ' '),     -- narrow no-break space → space
+            'â€“', '–'),    -- en-dash
+            'â€”', '—'),    -- em-dash
+            'â€™', '’'),    -- right single quote
+            'â€˜', '‘'),    -- left single quote
+            'Â', '' )       -- leftover latin1 space artifact
+    )
+where clinic_hospital_available_hours is not null   ;
+
+
+
+
+
+create temporary table infy_analysis.available_check_261214
+WITH RECURSIVE split_ranges AS (
+    SELECT
+        clinic_hospital_available_hours AS available_hours,
+        TRIM(SUBSTRING_INDEX(clinic_hospital_available_hours, ',', 1)) AS range_part,
+        SUBSTRING(
+            clinic_hospital_available_hours,
+            LENGTH(SUBSTRING_INDEX(clinic_hospital_available_hours, ',', 1)) + 2
+        ) AS rest
+    FROM  healthcare.stg_hc_raw 
+    UNION ALL
+    SELECT
+        available_hours,
+        TRIM(SUBSTRING_INDEX(rest, ',', 1)),
+        SUBSTRING(rest, LENGTH(SUBSTRING_INDEX(rest, ',', 1)) + 2)
+    FROM split_ranges
+    WHERE rest IS NOT NULL AND rest <> ''
+),
+normalized AS (
+    SELECT
+        available_hours,
+        -- normalize all formats
+        REPLACE(
+          REPLACE(
+            REPLACE(
+              REPLACE(
+                REPLACE(LOWER(range_part), ' to ', '-'),
+              'am', 'am-'),
+            'pm', 'pm-'),
+          'â€“', '-'),
+        '–', '-') AS tmp
+    FROM split_ranges
+),
+cleaned AS (
+    SELECT
+        available_hours,
+        -- remove extra dashes at end
+        TRIM(BOTH '-' FROM REPLACE(tmp, '--', '-')) AS part
+    FROM normalized
+),
+parsed AS (
+    SELECT
+        available_hours,
+        part,
+        regexp_replace(SUBSTRING_INDEX(SUBSTRING_INDEX(SUBSTRING_INDEX(part, '-', 1), ':', 1), '.', 1) ,"[a-zA-Z ]","") AS open_hr,
+        RIGHT(SUBSTRING_INDEX(part, '-', 1), 2) AS open_ampm,
+        regexp_replace(SUBSTRING_INDEX(SUBSTRING_INDEX(SUBSTRING_INDEX(part, '-', -1), ':', 1), '.', 1)  ,"[a-zA-Z ]","")  AS close_hr,
+        RIGHT(SUBSTRING_INDEX(part, '-', -1), 2) AS close_ampm
+    FROM cleaned
+),
+slots AS (
+    SELECT
+        available_hours,
+        /* OPENING SLOT */
+        CASE
+            WHEN available_hours REGEXP '24[[:space:]]*hour' THEN 0
+            WHEN open_hr = 12 AND open_ampm = 'am' THEN 0
+            ELSE CAST(open_hr AS UNSIGNED) + IF(open_ampm = 'pm' AND CAST(open_hr AS UNSIGNED) < 12, 12, 0)
+        END AS opening_slot,
+        /* CLOSING SLOT */
+        CASE
+            WHEN available_hours REGEXP '24[[:space:]]*hour' THEN 24
+            WHEN close_hr = 12 AND close_ampm = 'am' THEN 24
+            ELSE CAST(close_hr AS UNSIGNED) + IF(close_ampm = 'pm' AND CAST(close_hr AS UNSIGNED) < 12, 12, 0)
+        END AS closing_slot
+    FROM parsed
+)
+SELECT
+    distinct available_hours,
+    GROUP_CONCAT(DISTINCT opening_slot) AS opening_time,
+    GROUP_CONCAT(DISTINCT closing_slot ) AS closing_time
+FROM slots
+GROUP BY available_hours;
+
+select * from infy_analysis.available_check_261214;
+
+
+update infy_analysis.hc_raw_0401 A 
+join infy_analysis.available_check_261214 B 
+on A.clinic_hospital_available_hours =B.available_hours
+set a.clinic_hospital_opening_hours=B.opening_time,a.clinic_hospital_closing_hours=B.closing_time
+where A.clinic_hospital_available_hours is not null ;
+
+select A.clinic_hospital_available_hours,a.clinic_hospital_opening_hours,B.opening_time,a.clinic_hospital_closing_hours,B.closing_time 
+from infy_analysis.hc_raw_0401 A
+join infy_analysis.available_check_261214 B 
+on A.clinic_hospital_available_hours =B.available_hours;
+
+select distinct clinic_hospital_available_hours,clinic_hospital_opening_hours,clinic_hospital_closing_hours from infy_analysis.hc_raw_0401;
+
+
+
+
+create temporary table infy_analysis.available_check
+(A1 VARCHAR(128),B1 VARCHAR(128) , C1 VARCHAR(128));
+
+LOAD DATA LOCAL INFILE"C:/Users/Admin/OneDrive - Klodev/Daily_activity/Exports/_WITH_RECURSIVE_split_ranges_AS_SELECT_clinic_hospital_available_202601111419.csv"
+INTO TABLE infy_analysis.available_check
+CHARACTER SET latin1
+FIELDS TERMINATED BY ','
+ENCLOSED BY '"'
+LINES TERMINATED BY '\r\n'
+IGNORE 1 LINES ();
+
+
+select * from infy_analysis.available_check;
+
+
+update HEALTHCARE.STG_hc_raw A 
+join infy_analysis.available_check B 
+on A.clinic_hospital_available_hours =B.A1
+set a.clinic_hospital_opening_hours=B.B1,a.clinic_hospital_closing_hours=B.C1;
+
+
+select distinct clinic_hospital_available_hours,clinic_hospital_OPENing_hours,clinic_hospital_closing_hours    from HEALTHCARE.STG_hc_raw;
+
+
+
+
+
+select distinct Clinic_Hospital_Reviews,replace(Clinic_Hospital_Reviews,",","") from healthcare.stg_hc_raw;
+
+update healthcare.stg_hc_raw
+set Clinic_Hospital_Reviews=replace(Clinic_Hospital_Reviews,",","")
+where Clinic_Hospital_Reviews like "%,%" ;
+
+select distinct Clinic_Hospital_Star_Rating from healthcare.stg_hc_raw;
+
+-- update healthcare.stg_hc_raw set Clinic_Hospital_Star_Rating=null where Clinic_Hospital_Star_Rating="Undefined";
+
+
+-- 
+-- update infy_analysis.hc_raw_0401
+-- set Clinic_Hospital_Star_Rating="4.4"
+-- where Clinic_Hospital_Star_Rating like "%..%" ;
+-- 
+-- 
+-- update infy_analysis.hc_raw_0401
+-- set Clinic_Hospital_Star_Rating=replace(Clinic_Hospital_Star_Rating,",",".")
+-- where Clinic_Hospital_Star_Rating like "%,%" ;
+
+
+select distinct Revenue_Range COLLATE utf8mb4_bin from  healthcare.stg_hc_raw;
+
+-- update  healthcare.stg_hc_raw
+-- set Revenue_Range ="1000 To 5000"
+-- where  Revenue_Range COLLATE utf8mb4_bin in ("1000 to 5000") ;
+
+update  healthcare.stg_hc_raw
+set Revenue_Range ="Uncategorised"
+where  Revenue_Range="Uncategorized" ;
+
+UPDATE healthcare.stg_hc_raw
+SET Revenue_Range =
+  CONCAT(
+    TRIM(SUBSTRING_INDEX(Revenue_Range, ' To ', 1)),
+    ' to ',
+    TRIM(SUBSTRING_INDEX(Revenue_Range, ' To ', -1))
+  )
+WHERE Revenue_Range COLLATE utf8mb4_bin LIKE '% To %';
+
+select distinct provider_Region from healthcare.stg_hc_raw;
+
+-- update healthcare.stg_hc_raw
+-- set provider_Region=null 
+-- where PROVIDER_REGION is not null;
+
+select distinct Employee_Range COLLATE utf8mb4_bin   from healthcare.stg_hc_raw;
+
+
+-- update  healthcare.stg_hc_raw
+-- set Employee_Range ="1000 To 5000"
+-- where  Employee_Range COLLATE utf8mb4_bin in ("1000 to 5000") ;
+
+-- update  healthcare.stg_hc_raw
+-- set Employee_Range ="6 To 10"
+-- where  Employee_Range="6 To 10 To 6 To 10" ;
+
+UPDATE healthcare.stg_hc_raw
+SET EMPLOYEE_Range =
+  CONCAT(
+    TRIM(SUBSTRING_INDEX(EMPLOYEE_Range, ' To ', 1)),
+    ' to ',
+    TRIM(SUBSTRING_INDEX(EMPLOYEE_Range, ' To ', -1))
+  )
+WHERE EMPLOYEE_Range COLLATE utf8mb4_bin LIKE '% To %';
+
+
+
+update healthcare.stg_hc_raw
+set Employee_Range=replace(Employee_Range,",","")
+where Employee_Range like "%,%" ;
+
+
+select distinct  employee_range from healthcare.stg_hc_raw;
+
+update  healthcare.stg_hc_raw
+set Employee_Range ="Uncategorized"
+where  Employee_Range is null ;
+
+update  healthcare.stg_hc_raw
+set revenue_Range ="Uncategorized"
+where  revenue_Range is null ;
+
+ update healthcare.stg_hc_raw 
+ set Bed_Count=0
+ where Bed_Count is null ;
+ 
+ update healthcare.stg_hc_raw 
+ set Bed_Count=0
+ where Bed_Count="Uncategorised" ;
+ 
+ update healthcare.stg_hc_raw
+ set Critical_Care_Beds=0
+ where Critical_Care_Beds is null ;
+ 
+ 
+  select distinct Bed_Count from healthcare.stg_hc_raw ;
+  
+ select distinct Critical_Care_Beds from healthcare.stg_hc_raw;
+ 
+ 
+  update healthcare.stg_hc_raw 
+ set Critical_Care_Beds=0
+ where Critical_Care_Beds="Uncategorised" ;
+  
+ select distinct  Provider_Name from healthcare.stg_hc_raw  ;
+ 
+-- update  infy_analysis.hc_raw_0401
+-- set Provider_Type ="NHS"
+-- where  Provider_Type COLLATE utf8mb4_bin in ("Nhs") ;
+ 
+ select distinct Provider_Type COLLATE utf8mb4_bin  from healthcare.stg_hc_raw  ;
+ 
+
+update healthcare.stg_hc_raw
+set Provider_Type="NHS"
+where Provider_Type COLLATE utf8mb4_bin in ("Nhs");
+
+  select distinct Theatres_Count  from healthcare.stg_hc_raw;
+  
+  
+ update healthcare.stg_hc_raw 
+ set Theatres_Count=0
+ where Theatres_Count="Undefined" ;
+  
+ select distinct Emergency_Department  from healthcare.stg_hc_raw ;
+   
+  update healthcare.stg_hc_raw  
+ set Emergency_Department=1
+ where Emergency_Department="Yes";
+ 
+ update healthcare.stg_hc_raw 
+ set Emergency_Department=0
+ where (Emergency_Department="no" or Emergency_Department is null );
+  
+ 
+ 
+  select distinct Maternity_Services  from healthcare.stg_hc_raw ;
+  
+
+ update healthcare.stg_hc_raw  
+ set Maternity_Services=1
+ where Maternity_Services="Yes";
+ 
+ update healthcare.stg_hc_raw 
+ set Maternity_Services=0
+ where (Maternity_Services="no" or Maternity_Services is null );
+ 
+select distinct Parking_Spaces  from healthcare.stg_hc_raw ;
+ 
+  update healthcare.stg_hc_raw 
+ set Parking_Spaces=1
+ where Parking_Spaces="Yes";
+ 
+ update healthcare.stg_hc_raw 
+ set Parking_Spaces=0
+ where (Parking_Spaces="no" or Parking_Spaces is null );
+ 
+ 
+  
+select distinct Helipad_Flag  from healthcare.stg_hc_raw ;
+  
+
+ update healthcare.stg_hc_raw 
+ set Helipad_Flag=1
+ where Helipad_Flag="Yes";
+ 
+ update healthcare.stg_hc_raw 
+ set Helipad_Flag=0
+ where (Helipad_Flag="no" or Helipad_Flag is null );
+ 
+ 
+    
+-- Incorporated_Date
+ 
+ select distinct Incorporated_Date from healthcare.stg_hc_raw ;
+ 
+  select Incorporated_Date,count(*) from healthcare.stg_hc_raw 
+  group by Incorporated_Date ;
+  
+
+  
+  SELECT DISTINCT
+    Incorporated_Date,
+    DATE_FORMAT(
+        CASE
+            -- yyyy (e.g., 2017)
+            WHEN Incorporated_Date REGEXP '^[0-9]{4}$'
+                THEN STR_TO_DATE(CONCAT(Incorporated_Date, '-01-01'), '%Y-%m-%d')
+
+            -- dd-mm-yyyy (e.g., 01-11-1991)
+            WHEN Incorporated_Date REGEXP '^[0-9]{2}-[0-9]{2}-[0-9]{4}$'
+                THEN STR_TO_DATE(Incorporated_Date, '%d-%m-%Y')
+
+            -- dd-Mon-yy or dd-Mon-yyyy (e.g., 20-Aug-15 / 20-Aug-2015)
+            WHEN Incorporated_Date REGEXP '^[0-9]{2}-[A-Za-z]{3}-[0-9]{2,4}$'
+                THEN STR_TO_DATE(Incorporated_Date, '%d-%b-%Y')
+
+            -- dd Month yyyy / d Month yyyy (e.g., 20 August 2015, 1 March 2021)
+            WHEN Incorporated_Date REGEXP '^[0-9]{1,2} [A-Za-z]+ [0-9]{4}$'
+                THEN STR_TO_DATE(Incorporated_Date, '%e %M %Y')
+
+            ELSE NULL
+        END,
+        '%Y%m%d'
+    ) AS formatted_date
+FROM healthcare.stg_hc_raw ;
+
+
+UPDATE healthcare.stg_hc_raw 
+SET Incorporated_Date =
+    DATE_FORMAT(
+        CASE
+            -- yyyy (e.g., 2017)
+            WHEN Incorporated_Date REGEXP '^[0-9]{4}$'
+                THEN STR_TO_DATE(CONCAT(Incorporated_Date, '-01-01'), '%Y-%m-%d')
+
+            -- dd-mm-yyyy (e.g., 01-11-1991)
+            WHEN Incorporated_Date REGEXP '^[0-9]{2}-[0-9]{2}-[0-9]{4}$'
+                THEN STR_TO_DATE(Incorporated_Date, '%d-%m-%Y')
+
+            -- dd-Mon-yy or dd-Mon-yyyy (e.g., 20-Aug-15 / 20-Aug-2015)
+            WHEN Incorporated_Date REGEXP '^[0-9]{2}-[A-Za-z]{3}-[0-9]{2,4}$'
+                THEN STR_TO_DATE(Incorporated_Date, '%d-%b-%Y')
+
+            -- dd Month yyyy / d Month yyyy (e.g., 20 August 2015, 1 March 2021)
+            WHEN Incorporated_Date REGEXP '^[0-9]{1,2} [A-Za-z]+ [0-9]{4}$'
+                THEN STR_TO_DATE(Incorporated_Date, '%e %M %Y')
+
+            ELSE NULL
+        END,
+        '%Y%m%d'
+    );
+
+            
+        
+ select distinct Theatres_Count from healthcare.stg_hc_raw  ;
+ 
+  update healthcare.stg_hc_raw 
+ set Theatres_Count=0
+ where Theatres_Count is null ;
+
+   
+select distinct Specialist_Services from healthcare.stg_hc_raw  ;
+
+ 
+ 
+ select distinct Entity_Registration_Number from healthcare.stg_hc_raw  ;
+ 
+update healthcare.stg_hc_raw 
+set Entity_Registration_Number=infy_source.crn_cleaning(Entity_Registration_Number);
+ 
+
+select * from healthcare.stg_hc_raw 
+where  Entity_Registration_Number like "f-%|%";
+
+ 
+-- select concat_ws(" ",First_Name,Last_Name) from infy_analysis.hc_raw_0401 
+-- where Full_Name is null and First_Name is not null and Last_Name is not null ;
+-- 
+-- update infy_analysis.hc_raw_0401 
+-- set Full_Name=concat_ws(" ",First_Name,Last_Name)
+-- where Full_Name is null and First_Name is not null and Last_Name is not null ;
+
+select  * from healthcare.stg_hc_raw 
+where Full_Name is null and First_Name is not null;
+
+
+select  * from healthcare.stg_hc_raw 
+where Full_Name is null and First_Name is null and last_Name is not null;
+
+
+select  * from healthcare.stg_hc_raw 
+where First_Name is null and last_Name is not null;
+
+
+select  * from healthcare.stg_hc_raw 
+where Full_Name ="";
+
+
+
+select  distinct Role_Title from healthcare.stg_hc_raw ;
+
+
+select  distinct Speciality from healthcare.stg_hc_raw;
+
+select length(Registration_Number),count(*)  from healthcare.stg_hc_raw 
+group by length(Registration_Number);
+
+
+select distinct Registration_Number   from healthcare.stg_hc_raw 
+where Registration_Number NOT regexp '[0-9]'
+
+update healthcare.stg_hc_raw 
+set Registration_Number=null 
+where length(Registration_Number)=1;
+
+
+-- 
+-- update healthcare.stg_hc_raw 
+-- set Registration_Body="GMC"
+-- where Registration_Body COLLATE utf8mb4_bin in ("Gmc", "gmc") ;
+
+
+select  distinct Registration_Body COLLATE utf8mb4_bin from  healthcare.stg_hc_raw ;
+
+select  distinct License_Status from  healthcare.stg_hc_raw ;
+
+select  distinct Registration_Valid_Till COLLATE utf8mb4_bin from  healthcare.stg_hc_raw ;
+
+
+
+
+select * from healthcare.stg_hc_raw  where raw_Email_Work not like "%@%";
+
+
+select distinct linkedin_Url_1 from healthcare.stg_hc_raw 
+where linkedin_Url_1 not like "linked%";
+
+update healthcare.stg_hc_raw 
+set linkedin_Url_1=infy_source.linkedin_cleaning(linkedin_Url_1,null)
+where (linkedin_Url_1!=infy_source.linkedin_cleaning(linkedin_Url_1,null));
+
+select distinct linkedin_Url_1 from healthcare.stg_hc_raw 
+where linkedin_Url_1 like "f-%|%";
+
+update healthcare.stg_hc_raw 
+set linkedin_Url_1=null 
+where linkedin_Url_1 like "f-%|%";
+
+-- update infy_analysis.hc_raw_0401
+-- set linkedin_Url_1=null 
+-- where linkedin_Url_1="";
+
+
+select distinct Years_Of_Experience from healthcare.stg_hc_raw ;
+
+-- update infy_analysis.hc_raw_0401
+-- set Years_Of_Experience=trim(Years_Of_Experience);
+-- 
+select distinct Years_Of_Experience,SUBSTRING_INDEX(Years_Of_Experience," ",1) from healthcare.stg_hc_raw ;
+
+-- 
+-- 
+
+update healthcare.stg_hc_raw 
+set Years_Of_Experience=trim(SUBSTRING_INDEX(Years_Of_Experience," ",1))
+where Years_Of_Experience is not null ;
+
+
+select distinct Sub_Specialties from healthcare.stg_hc_raw ;
+
+select distinct Clinical_Interests COLLATE utf8mb4_bin  from healthcare.stg_hc_raw ;
+
+select distinct Academic_Affiliations COLLATE utf8mb4_bin  from healthcare.stg_hc_raw ;
+
+select distinct Language_Known COLLATE utf8mb4_bin  from healthcare.stg_hc_raw ;
+
+
+select distinct  Year_Completed from healthcare.stg_hc_raw ;
+
+
+select distinct Qualification from healthcare.stg_hc_raw  ;
+
+select distinct Professional_Memberships COLLATE utf8mb4_bin from healthcare.stg_hc_raw  ;
+
+select distinct Doctor_Reviews from healthcare.stg_hc_raw  ;
+
+select distinct Doctor_Star_Rating from healthcare.stg_hc_raw  ;
+
+
+select distinct Appointment_Number from healthcare.stg_hc_raw  ;
+
+select distinct Source_Link  from healthcare.stg_hc_raw  ;
+
+-- select clinic_hospital_available_hours ,count(*) from infy_analysis.hc_raw_0401
+-- group by clinic_hospital_available_hours
+-- order by count(*) desc;
+-- 
+-- 
+-- update infy_analysis.hc_raw_0401 
+-- set clinic_hospital_opening_hours="9,15" ,clinic_hospital_closing_hours="14,19"
+-- where clinic_hospital_available_hours="8 am–1 pm, 2–6:30 pm";
+-- 
+-- alter table infy_analysis.hc_raw_0401 
+-- modify column clinic_hospital_opening_hours varchar(50),
+-- modify column clinic_hospital_closing_hours varchar(50);
+
+
+
+select distinct clinic_hospital_available_hours ,clinic_hospital_opening_hours,clinic_hospital_closing_hours from infy_analysis.hc_raw_0401
+where clinic_hospital_available_hours is not null ;
+
+
+
+
+
+
+-- drop table infy_analysis.health_care_cemail_v1;
+-- 
+-- 
+-- rename table infy_analysis.health_care_phone_v2 to infy_analysis.health_care_phone_v1;
+-- rename table  infy_analysis.health_care_cemail_v2 to infy_analysis.health_care_cemail_v1;
+-- rename table  infy_analysis.health_care_pemail_v2 to infy_analysis.health_care_pemail_v1;
+-- 
+-- 
+
+-- 
+-- update  infy_analysis.hc_raw_0401
+-- set Company_Phone_1=concat('+',SUBSTR(raw_Company_Phone_1,1,2),'*******')
+-- where Company_Phone_1 is not null ;
+-- 
+-- 
+-- update  infy_analysis.hc_raw_0401
+-- set Company_Phone_2=concat('+',SUBSTR(raw_Company_Phone_2,1,2),'*******')
+-- where Company_Phone_2 is not null ;
+-- 
+-- 
+-- update  infy_analysis.hc_raw_0401
+-- set Company_Email=concat("***@",SUBSTRING_INDEX(company_email,'@',-1))
+-- where Company_Email is not null ;
+-- 
+-- 
+-- update  infy_analysis.hc_raw_0401
+-- set Email_Work=concat("***@",SUBSTRING_INDEX(Email_Work,'@',-1))
+-- where Email_Work is not null ;
+
+
+-- select * from infy_analysis.hc_raw_0401;
+-- 
+-- 
+-- alter table  infy_analysis.hc_raw_0401
+-- add column raw_Company_Phone_1 varchar(50) after Location_Type,
+-- add column raw_Company_Phone_2 varchar(50) after raw_Company_Phone_1,
+-- add column Company_Phone_1_dnc int ,
+-- add column Company_Phone_2_dnc int ,
+-- add column Company_Phone_1_flag int after Company_Phone_1,
+-- add column Company_Phone_2_flag int after Company_Phone_2;
+
+
+-- update infy_analysis.hc_raw_0401 a
+-- join infy_analysis.health_care_phone_v1 b 
+-- on a.id=b.id 
+-- set a.raw_Company_Phone_1=b.Company_Phone_1,a.raw_Company_Phone_2=b.Company_Phone_2;
+
+
+
+-- phone dnc 
+
+update healthcare.stg_hc_raw 
+set Company_Phone_1_dnc=1
+where Company_Phone_1_dnc is null and  raw_Company_Phone_1 in (select phone from infy_prod.ctps_phone );
+
+update healthcare.stg_hc_raw 
+set Company_Phone_1_dnc=1
+where Company_Phone_1_dnc is null and  raw_Company_Phone_1 in (select phone from infy_prod.tps_phone );
+
+update healthcare.stg_hc_raw 
+set Company_Phone_2_dnc=1
+where Company_Phone_2_dnc is null and  raw_Company_Phone_2 in (select phone from infy_prod.ctps_phone );
+
+update healthcare.stg_hc_raw 
+set Company_Phone_2_dnc=1
+where Company_Phone_2_dnc is null and  raw_Company_Phone_2 in (select phone from infy_prod.tps_phone );
+
+
+
+update healthcare.stg_hc_raw 
+set Company_Phone_1=null ;
+
+update healthcare.stg_hc_raw 
+set Company_Phone_2=null ;
+
+update healthcare.stg_hc_raw 
+set Company_Phone_1_flag=null ;
+
+update healthcare.stg_hc_raw 
+set Company_Phone_2_flag=null ;
+
+update healthcare.stg_hc_raw 
+set company_email_flag=null ;
+
+update healthcare.stg_hc_raw 
+set Email_Work_flag=null ;
+
+
+
+update  healthcare.stg_hc_raw 
+set Company_Phone_1=concat('+',SUBSTR(raw_Company_Phone_1,1,2),'*******'),Company_Phone_1_flag=1
+where raw_Company_Phone_1 is not null and Company_Phone_1_dnc is null  ;
+
+update  healthcare.stg_hc_raw 
+set Company_Phone_2=concat('+',SUBSTR(raw_Company_Phone_2,1,2),'*******'),Company_Phone_2_flag=1
+where raw_Company_Phone_2 is not null and Company_Phone_2_dnc is null  ;
+
+
+update  healthcare.stg_hc_raw 
+set Company_Email=concat("***@",SUBSTRING_INDEX(raw_Company_Email,'@',-1)),company_email_flag=1
+where raw_Company_Email is not null ;
+
+update  healthcare.stg_hc_raw 
+set Email_Work=concat("***@",SUBSTRING_INDEX(raw_Email_Work,'@',-1)),Email_Work_flag=1
+where raw_Email_Work is not null ;
+
+
+select raw_Company_Phone_1,Company_Phone_1,Company_Phone_1_flag,Company_Phone_1_dnc from healthcare.stg_hc_raw ;
+
+select raw_Company_Phone_2,Company_Phone_2,Company_Phone_2_flag,Company_Phone_2_dnc from healthcare.stg_hc_raw ;
+
+
+select raw_company_email,Company_Email,company_email_flag from healthcare.stg_hc_raw ;
+
+
+-- drop table infy_analysis.health_care_phone_v1;
+-- 
+-- create table infy_analysis.health_care_phone_v1
+-- select id,entity_id,Professional_Id ,case when raw_Company_Phone_1 is not null and Company_Phone_1_flag is not null then raw_Company_Phone_1 end as Company_Phone_1,
+-- case when raw_Company_Phone_2 is not null and Company_Phone_2_flag is not null then raw_Company_Phone_2 end as Company_Phone_2  from infy_analysis.hc_raw_0401;
+-- 
+-- 
+-- drop table infy_analysis.health_care_cemail_v1;
+-- 
+-- create table infy_analysis.health_care_cemail_v1
+-- select id,entity_id,raw_Company_Email  as Company_Email from infy_analysis.hc_raw_0401;
+-- 
+-- drop table infy_analysis.health_care_pemail_v1;
+-- 
+-- 
+-- create table infy_analysis.health_care_pemail_v1
+-- select id ,entity_id,Professional_Id,raw_Email_Work as Email_Work  from infy_analysis.hc_raw_0401;
+
+
+
+drop table infy_analysis.health_care_phone_v1;
+
+create table infy_analysis.health_care_phone_v1
+select id,entity_id,Professional_Id ,case when raw_Company_Phone_1 is not null and Company_Phone_1_flag is not null then raw_Company_Phone_1 end as Company_Phone_1,
+case when raw_Company_Phone_2 is not null and Company_Phone_2_flag is not null then raw_Company_Phone_2 end as Company_Phone_2 ,
+case when raw_Company_fax_number is not null and Company_fax_number_flag is not null then raw_Company_fax_number end as Company_fax_number
+from healthcare.hc_raw ;
+ 
+
+drop table infy_analysis.health_care_cemail_v1;
+
+ create table infy_analysis.health_care_cemail_v1
+select id,entity_id,Professional_Id,raw_Company_Email  as Company_Email from healthcare.hc_raw ;
+
+
+drop table infy_analysis.health_care_pemail_v1;
+
+create table infy_analysis.health_care_pemail_v1
+select id ,entity_id,Professional_Id,raw_Email_Work as Email_Work  from healthcare.hc_raw ;
+
+select * from  infy_analysis.hc_raw;
+
+-- alter table infy_analysis.hc_raw_0401
+-- add column raw_Company_Email varchar(128) after Website_Url;
+-- 
+-- alter table infy_analysis.hc_raw_0401
+-- add column Company_Email_flag int after Company_Email;
+-- 
+-- 
+-- 
+-- alter table infy_analysis.hc_raw_0401
+-- add column raw_Email_Work varchar(128) after Registration_Valid_Till;
+-- 
+-- 
+-- alter table infy_analysis.hc_raw_0401
+-- add column Email_Work_flag int after Email_Work;
+
+
+
+
+
+
+-- alter table  infy_analysis.hc_raw_0401
+-- add column exclude_flag int ;
+-- 			
+-- update infy_analysis.hc_raw_0401
+-- set exclude_flag=null ;
+
+
+update healthcare.stg_hc_raw 
+set company_exclude_flag=0
+where company_exclude_flag is null ;
+
+update healthcare.stg_hc_raw 
+set people_exclude_flag=0
+where people_exclude_flag is null ;
+ 
+update infy_prod.do_not_contact a
+join healthcare.stg_hc_raw  b
+on a.domain = b.website_url
+set b.company_exclude_flag = 1
+where (b.company_exclude_flag != 1 or b.company_exclude_flag  is null)
+and a.supression_tag not like '%email%';-- 1
+ 
+update infy_prod.do_not_contact a
+join healthcare.stg_hc_raw  b
+on a.email = b.raw_company_email
+set b.company_exclude_flag  = 1
+where (b.company_exclude_flag != 1 or b.company_exclude_flag  is null) ;-- 0
+ 
+
+update healthcare.stg_hc_raw   a
+join infy_prod.do_not_contact b
+on substring_index(a.raw_company_email,'@',-1)  = b.`domain`
+set a.company_exclude_flag=1
+where (a.company_exclude_flag !=1 or a.company_exclude_flag is null )
+and b.supression_tag not like '%email%'
+and b.supression_date>='2024-01-01';
+
+
+ 
+update infy_prod.do_not_contact a
+join healthcare.stg_hc_raw   b
+on a.domain = b.website_url
+set b.company_exclude_flag  = 1
+where (b.company_exclude_flag != 1 or b.company_exclude_flag  is null)
+and a.supression_tag not like '%email%';
+ 
+ 
+
+ 
+update infy_prod.do_not_contact a
+join healthcare.stg_hc_raw   b
+on a.domain = b.website_url
+set b.people_exclude_flag  = 1
+where (b.people_exclude_flag != 1 or b.people_exclude_flag  is null)
+and a.supression_tag not like '%email%';
+ 
+ 
+update infy_prod.do_not_contact a
+join healthcare.stg_hc_raw  b
+on a.email = b.raw_email_work
+set b.people_exclude_flag  = 1
+where (b.people_exclude_flag != 1 or b.people_exclude_flag  is null) ; -- 35
+ 
+ 
+update infy_prod.do_not_contact a
+join healthcare.stg_hc_raw  b
+on a.PersonLinkedin = b.linkedin_Url_1
+set b.people_exclude_flag  = 1
+where (b.people_exclude_flag != 1 or b.people_exclude_flag  is null);-- 5
+ 
+ 
+update  healthcare.stg_hc_raw  a
+join infy_prod.do_not_contact b
+on substring_index(a.raw_email_work,'@',-1)  = b.`domain`
+set a.people_exclude_flag=1
+where  (a.people_exclude_flag !=1 or a.people_exclude_flag is null )
+and b.supression_tag not like '%email%'
+and b.supression_date>='2024-01-01';
+ 
+
+
+
+
+/************************/
+
+update healthcare.stg_hc_raw 
+set PEOPLE_only_flag=0;
+
+-- with cte as (
+-- select *,dense_rank() over(partition by Hospital_Name,zipcode order by id) as rnk  from infy_analysis.hc_raw) 
+-- update infy_analysis.hc_raw a 
+-- join cte
+-- on a.id =cte.id 
+-- set a.company_only_flag=1
+-- where cte.rnk=1;
+
+
+update healthcare.stg_hc_raw 
+set PEOPLE_only_flag=1
+where  First_Name is not null ;
+
+update healthcare.stg_hc_raw 
+set PEOPLE_only_flag=0
+where  First_Name is null ;
+
+
+update  healthcare.stg_hc_raw 
+set First_Name=substring_index(Full_Name," ",1),Last_Name=substring_index(Full_Name," ",-1)
+where full_name is not null and first_name is null ;
+
+
+
+update healthcare.stg_hc_raw 
+set company_mailable_flag=1
+where zipcode not like "f-%|%";
+
+update healthcare.stg_hc_raw 
+set company_mailable_flag=0
+where (zipcode like "f-%|%" or zipcode  is null );
+
+
+update healthcare.stg_hc_raw 
+set Bed_Count=regexp_replace(Bed_Count,"[^0-9]","");
+
+update healthcare.stg_hc_raw 
+set Bed_Count_range=infy_source.employee_range_update(Bed_Count) ;
+
+update healthcare.stg_hc_raw 
+set Theatres_Count_range=infy_source.employee_range_update(theatres_Count);
+
+update healthcare.stg_hc_raw 
+set parking_spaces_range=infy_source.employee_range_update(parking_spaces);
+
+
+update healthcare.stg_hc_raw 
+set critical_care_beds=regexp_replace(critical_care_beds,"[^0-9]","");
+
+
+update healthcare.stg_hc_raw 
+set critical_care_beds_range=infy_source.employee_range_update(critical_care_beds);
+
+
+UPDATE healthcare.STG_HC_RAW set Critical_Care_Beds =null where critical_care_beds not regexp '[0-9]';
+
+
+select distinct Clinic_Hospital_Star_Rating from healthcare.stg_hc_raw ;
+
+select distinct Doctor_Star_Rating from healthcare.stg_hc_raw ;
+
+-- 
+-- alter table healthcare.stg_hc_raw 
+-- add column Doctor_Star_Rating_range varchar(50) after Doctor_Star_Rating,
+-- add column Clinic_Hospital_Star_Rating_range varchar(50) after Clinic_Hospital_Star_Rating;
+    
+update  healthcare.stg_hc_raw 
+set Doctor_Star_Rating_range =CASE WHEN CAST(Doctor_Star_Rating AS DECIMAL(3,2)) BETWEEN 0.1 AND 1.0 THEN '0.1 – 1.0' WHEN CAST(Doctor_Star_Rating AS DECIMAL(3,2)) BETWEEN 1.1 AND 2.0 THEN '1.1 – 2.0' WHEN CAST(Doctor_Star_Rating AS DECIMAL(3,2)) BETWEEN 2.1 AND 3.0 THEN '2.1 – 3.0' WHEN CAST(Doctor_Star_Rating AS DECIMAL(3,2)) BETWEEN 3.1 AND 4.0 THEN '3.1 – 4.0' WHEN CAST(Doctor_Star_Rating AS DECIMAL(3,2)) BETWEEN 4.1 AND 5.0 THEN '4.1 – 5.0' ELSE 'Undefined' end
+where Doctor_Star_Rating is not null ;
+
+update  healthcare.stg_hc_raw 
+set Clinic_Hospital_Star_Rating_range =CASE WHEN CAST(Clinic_Hospital_Star_Rating AS DECIMAL(3,2)) BETWEEN 0.1 AND 1.0 THEN '0.1 – 1.0' WHEN CAST(Clinic_Hospital_Star_Rating AS DECIMAL(3,2)) BETWEEN 1.1 AND 2.0 THEN '1.1 – 2.0' WHEN CAST(Clinic_Hospital_Star_Rating AS DECIMAL(3,2)) BETWEEN 2.1 AND 3.0 THEN '2.1 – 3.0' WHEN CAST(Clinic_Hospital_Star_Rating AS DECIMAL(3,2)) BETWEEN 3.1 AND 4.0 THEN '3.1 – 4.0' WHEN CAST(Clinic_Hospital_Star_Rating AS DECIMAL(3,2)) BETWEEN 4.1 AND 5.0 THEN '4.1 – 5.0' ELSE 'Undefined' end
+where  Clinic_Hospital_Star_Rating is not null ;
+
+
+select distinct Clinic_Hospital_Star_Rating ,Clinic_Hospital_Star_Rating_range from healthcare.stg_hc_raw  ;
+
+
+select * from healthcare.stg_hc_raw 
+where Linkedin_Url not like "linkedin%";
+
+
+select * from healthcare.stg_hc_raw 
+where Facebook_Url not like "facebook.com%";
+
+
+select * from healthcare.stg_hc_raw 
+where X_Url not like "X.com%";
+
+
+-- update  healthcare.stg_hc_raw 
+-- set X_Url=infy_source.twitter_cleaning(X_Url,null)
+-- where x_Url is not null ;
+
+
+-- Professional_Id
+
+
+update  healthcare.stg_hc_raw 
+set executive_flag =0
+where (executive_flag!=0 or executive_flag is null);
+
+update healthcare.stg_hc_raw 
+set professional_flag =0
+where (professional_flag!=0 or professional_flag is null);
+
+update healthcare.stg_hc_raw 
+set executive_flag =1
+where (role_title like "%head%" or 
+role_title  like "%director%" or
+role_title  like "%chief%" or
+role_title  like "%senior%" 
+or role_title  like "%Owner%" or
+role_title  like "%founder%" or 
+role_title  like "%Manager%" 
+or role_title like "%Partner%" or
+role_title like "%President%" or 
+role_title like "%Executive%" OR
+role_title like "% CEO %" or  role_title like "CEO %" or role_title like "% CEO" or 
+role_title like "%CFO%" or role_title like "CFO %" or role_title like "% CFO"  
+or role_title like "%Account%" or 
+role_title like "%Deputy%" 
+or role_title like "%Finance%" 
+or role_title like "%Human%" 
+or role_title like "%Operating%" 
+or role_title like "%Partner%" 
+or role_title like "%Quality%" 
+or role_title like "%Risk%") and First_Name is not null;
+
+
+update healthcare.stg_hc_raw 
+set professional_flag =1
+where executive_flag =0 and First_Name is not null;
+ 
+update healthcare.stg_hc_raw 
+set clinic_flag=0 
+where (clinic_flag !=0 or clinic_flag is null ) ;
+ 
+update healthcare.stg_hc_raw 
+set care_home_flag=0 
+where  (care_home_flag!=0 or care_home_flag is null) ;
+
+update healthcare.stg_hc_raw 
+set Cardiology_flag=0
+where (Cardiology_flag!=0 or Cardiology_flag is null);
+
+
+
+update healthcare.stg_hc_raw 
+set hospital_flag=0 
+where (hospital_flag!=0 or hospital_flag is null) ;
+
+
+ 
+update healthcare.stg_hc_raw 
+set clinic_flag=1
+where clinic_flag!=1 and  Site_Type regexp "(clinic)";
+ 
+update healthcare.stg_hc_raw 
+set care_home_flag=1
+where  care_home_flag!=1 
+and (Site_Type regexp '(Care[ ]?Home|Home[ ]?Care)'  or Speciality regexp '(Care[ ]?Home|Home[ ]?Care)');
+ 
+
+update healthcare.stg_hc_raw 
+set care_home_flag=1,index_flag =3
+where  care_home_flag!=1 
+and site_Type in  ("Medical Home Health Care", "Nursing Homes", "Nursing Care", "Assisted Living/Extra Care Housing", "Residential Care Homes", "Specialist Homes", "Respite Care Homes", "Independent Living", "Dementia Care Homes", "Personal Care", "Live-in care", "Palliative & Hospice Care Homes", 
+"Rehabilitation Care", "Palliative & Hospice Care", "Dementia/Alzheimer's Care", "Respite Home Care");
+
+
+update healthcare.stg_hc_raw 
+set Cardiology_flag=1 
+where Speciality ="Cardiology";
+
+
+update healthcare.stg_hc_raw 
+set hospital_flag=1 
+where (hospital_flag!=1 or hospital_flag is null ) and not(clinic_flag=1 or care_home_flag=1 or Cardiology_flag=1);
+ 
+
+update healthcare.stg_hc_raw 
+set clinic_flag =null
+where clinic_flag =1 and (care_home_flag =1 or Cardiology_flag =1 or hospital_flag=1);
+
+select * from healthcare.stg_hc_raw 
+where care_home_flag =1 and (clinic_flag =1 or Cardiology_flag =1 or hospital_flag=1);
+
+
+select * from healthcare.stg_hc_raw 
+where clinic_flag =1 and (care_home_flag =1 or Cardiology_flag =1 or hospital_flag=1);
+
+
+select * from healthcare.stg_hc_raw 
+where Cardiology_flag =1 and (clinic_flag =1 or care_home_flag =1 or hospital_flag=1);
+
+select * from healthcare.stg_hc_raw 
+where hospital_flag =1 and (clinic_flag =1 or care_home_flag =1 or Cardiology_flag=1);
+
+
+
+-- update healthcare.hc_raw
+-- set hospital_flag=0
+-- where hospital_flag=1 and (clinic_flag=1 or care_home_flag=1 or Cardiology_flag=1);
+ 
+update  healthcare.stg_hc_raw 
+set Company_fax_number=concat('+',SUBSTR(raw_Company_fax_number,1,2),'*******'),Company_fax_number_flag=1
+where raw_Company_fax_number is not null   ;
+
+update  healthcare.stg_hc_raw 
+set Clinic_Hospital_Star_Rating_range ="Undefined" 
+where  Clinic_Hospital_Star_Rating is null ;
+
+update  healthcare.stg_hc_raw 
+set Doctor_Star_Rating_range ="Undefined" 
+where  Doctor_Star_Rating is null ;
+
+select Hospital_Name  ,REGEXP_REPLACE(Hospital_Name   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw  
+  where Hospital_Name REGEXP '[^[:ascii:]]' and Hospital_Name not like "f-%|%";
+select Site_Type  ,REGEXP_REPLACE(Site_Type   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Site_Type REGEXP '[^[:ascii:]]';
+select Site_Category  ,REGEXP_REPLACE(Site_Category   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Site_Category REGEXP '[^[:ascii:]]';
+select Full_Address  ,REGEXP_REPLACE(Full_Address   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Full_Address REGEXP '[^[:ascii:]]';
+select raw_address_Line1  ,REGEXP_REPLACE(raw_address_Line1   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where raw_address_Line1 REGEXP '[^[:ascii:]]';
+select raw_address_Line2  ,REGEXP_REPLACE(raw_address_Line2   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where raw_address_Line2 REGEXP '[^[:ascii:]]';
+select Address_Line1  ,REGEXP_REPLACE(Address_Line1   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Address_Line1 REGEXP '[^[:ascii:]]';
+select Address_Line2  ,REGEXP_REPLACE(Address_Line2   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Address_Line2 REGEXP '[^[:ascii:]]';
+select City_Town  ,REGEXP_REPLACE(City_Town   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where City_Town REGEXP '[^[:ascii:]]';
+select state  ,REGEXP_REPLACE(state   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where state REGEXP '[^[:ascii:]]';
+select zipcode  ,REGEXP_REPLACE(zipcode   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where zipcode REGEXP '[^[:ascii:]]';
+select Region  ,REGEXP_REPLACE(Region   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Region REGEXP '[^[:ascii:]]';
+select Country  ,REGEXP_REPLACE(Country   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Country REGEXP '[^[:ascii:]]';
+select Location_Type  ,REGEXP_REPLACE(Location_Type   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Location_Type REGEXP '[^[:ascii:]]';
+select raw_Company_Phone_1  ,REGEXP_REPLACE(raw_Company_Phone_1   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where raw_Company_Phone_1 REGEXP '[^[:ascii:]]';
+select raw_Company_Phone_2  ,REGEXP_REPLACE(raw_Company_Phone_2   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where raw_Company_Phone_2 REGEXP '[^[:ascii:]]';
+select Company_Phone_1  ,REGEXP_REPLACE(Company_Phone_1   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Company_Phone_1 REGEXP '[^[:ascii:]]';
+select Company_Phone_1_flag  ,REGEXP_REPLACE(Company_Phone_1_flag   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Company_Phone_1_flag REGEXP '[^[:ascii:]]';
+select Company_Phone_2  ,REGEXP_REPLACE(Company_Phone_2   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Company_Phone_2 REGEXP '[^[:ascii:]]';
+select Company_Phone_2_flag  ,REGEXP_REPLACE(Company_Phone_2_flag   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Company_Phone_2_flag REGEXP '[^[:ascii:]]';
+select raw_Company_fax_number  ,REGEXP_REPLACE(raw_Company_fax_number   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where raw_Company_fax_number REGEXP '[^[:ascii:]]';
+select Company_fax_number  ,REGEXP_REPLACE(Company_fax_number   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Company_fax_number REGEXP '[^[:ascii:]]';
+select Company_fax_number_flag  ,REGEXP_REPLACE(Company_fax_number_flag   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Company_fax_number_flag REGEXP '[^[:ascii:]]';
+select Website_Url  ,REGEXP_REPLACE(Website_Url   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Website_Url REGEXP '[^[:ascii:]]';
+select raw_Company_Email  ,REGEXP_REPLACE(raw_Company_Email   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where raw_Company_Email REGEXP '[^[:ascii:]]';
+select Company_Email  ,REGEXP_REPLACE(Company_Email   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Company_Email REGEXP '[^[:ascii:]]';
+select Company_Email_flag  ,REGEXP_REPLACE(Company_Email_flag   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Company_Email_flag REGEXP '[^[:ascii:]]';
+select Google_Industry  ,REGEXP_REPLACE(Google_Industry   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Google_Industry REGEXP '[^[:ascii:]]';
+select clinic_hospital_available_hours  ,REGEXP_REPLACE(clinic_hospital_available_hours   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where clinic_hospital_available_hours REGEXP '[^[:ascii:]]';
+select Clinic_Hospital_Reviews  ,REGEXP_REPLACE(Clinic_Hospital_Reviews   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Clinic_Hospital_Reviews REGEXP '[^[:ascii:]]';
+select Clinic_Hospital_Star_Rating  ,REGEXP_REPLACE(Clinic_Hospital_Star_Rating   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Clinic_Hospital_Star_Rating REGEXP '[^[:ascii:]]';
+select Clinic_Hospital_Star_Rating_range  ,REGEXP_REPLACE(Clinic_Hospital_Star_Rating_range   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Clinic_Hospital_Star_Rating_range REGEXP '[^[:ascii:]]';
+select Linkedin_Url  ,REGEXP_REPLACE(Linkedin_Url   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Linkedin_Url REGEXP '[^[:ascii:]]';
+select Facebook_Url  ,REGEXP_REPLACE(Facebook_Url   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Facebook_Url REGEXP '[^[:ascii:]]';
+select X_Url  ,REGEXP_REPLACE(X_Url   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where X_Url REGEXP '[^[:ascii:]]';
+select Employee_Size  ,REGEXP_REPLACE(Employee_Size   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Employee_Size REGEXP '[^[:ascii:]]';
+select Employee_Range  ,REGEXP_REPLACE(Employee_Range   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Employee_Range REGEXP '[^[:ascii:]]';
+select Revenue_Size  ,REGEXP_REPLACE(Revenue_Size   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Revenue_Size REGEXP '[^[:ascii:]]';
+select Revenue_Range  ,REGEXP_REPLACE(Revenue_Range   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Revenue_Range REGEXP '[^[:ascii:]]';
+select Provider_Name  ,REGEXP_REPLACE(Provider_Name   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Provider_Name REGEXP '[^[:ascii:]]';
+select Provider_Type  ,REGEXP_REPLACE(Provider_Type   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Provider_Type REGEXP '[^[:ascii:]]';
+select provider_Region  ,REGEXP_REPLACE(provider_Region   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where provider_Region REGEXP '[^[:ascii:]]';
+select Bed_Count  ,REGEXP_REPLACE(Bed_Count   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Bed_Count REGEXP '[^[:ascii:]]';
+select Bed_Count_Range  ,REGEXP_REPLACE(Bed_Count_Range   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Bed_Count_Range REGEXP '[^[:ascii:]]';
+select Critical_Care_Beds  ,REGEXP_REPLACE(Critical_Care_Beds   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Critical_Care_Beds REGEXP '[^[:ascii:]]';
+select critical_care_beds_range  ,REGEXP_REPLACE(critical_care_beds_range   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where critical_care_beds_range REGEXP '[^[:ascii:]]';
+select Theatres_Count  ,REGEXP_REPLACE(Theatres_Count   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Theatres_Count REGEXP '[^[:ascii:]]';
+select Theatres_Count_range  ,REGEXP_REPLACE(Theatres_Count_range   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Theatres_Count_range REGEXP '[^[:ascii:]]';
+select Emergency_Department  ,REGEXP_REPLACE(Emergency_Department   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Emergency_Department REGEXP '[^[:ascii:]]';
+select Maternity_Services  ,REGEXP_REPLACE(Maternity_Services   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Maternity_Services REGEXP '[^[:ascii:]]';
+select Specialist_Services  ,REGEXP_REPLACE(Specialist_Services   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Specialist_Services REGEXP '[^[:ascii:]]';
+select Parking_Spaces  ,REGEXP_REPLACE(Parking_Spaces   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Parking_Spaces REGEXP '[^[:ascii:]]';
+select parking_spaces_range  ,REGEXP_REPLACE(parking_spaces_range   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where parking_spaces_range REGEXP '[^[:ascii:]]';
+select Helipad_Flag  ,REGEXP_REPLACE(Helipad_Flag   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Helipad_Flag REGEXP '[^[:ascii:]]';
+select Incorporated_Date  ,REGEXP_REPLACE(Incorporated_Date   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Incorporated_Date REGEXP '[^[:ascii:]]';
+select Entity_Registration_Number  ,REGEXP_REPLACE(Entity_Registration_Number   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Entity_Registration_Number REGEXP '[^[:ascii:]]';
+select Entity_Registration_Body  ,REGEXP_REPLACE(Entity_Registration_Body   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Entity_Registration_Body REGEXP '[^[:ascii:]]';
+select Vat_Number  ,REGEXP_REPLACE(Vat_Number   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Vat_Number REGEXP '[^[:ascii:]]';
+select Full_Name  ,REGEXP_REPLACE(Full_Name   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Full_Name REGEXP '[^[:ascii:]]';
+select First_Name  ,REGEXP_REPLACE(First_Name   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where First_Name REGEXP '[^[:ascii:]]';
+select Last_Name  ,REGEXP_REPLACE(Last_Name   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Last_Name REGEXP '[^[:ascii:]]';
+select middle_Name  ,REGEXP_REPLACE(middle_Name   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where middle_Name REGEXP '[^[:ascii:]]';
+select Professional_Type  ,REGEXP_REPLACE(Professional_Type   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Professional_Type REGEXP '[^[:ascii:]]';
+select Role_Title  ,REGEXP_REPLACE(Role_Title   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Role_Title REGEXP '[^[:ascii:]]';
+select role_title_level  ,REGEXP_REPLACE(role_title_level   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where role_title_level REGEXP '[^[:ascii:]]';
+select role_title_priority  ,REGEXP_REPLACE(role_title_priority   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where role_title_priority REGEXP '[^[:ascii:]]';
+select role_title_function  ,REGEXP_REPLACE(role_title_function   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where role_title_function REGEXP '[^[:ascii:]]';
+select Speciality  ,REGEXP_REPLACE(Speciality   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Speciality REGEXP '[^[:ascii:]]';
+select Registration_Number  ,REGEXP_REPLACE(Registration_Number   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Registration_Number REGEXP '[^[:ascii:]]';
+select Registration_Body  ,REGEXP_REPLACE(Registration_Body   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Registration_Body REGEXP '[^[:ascii:]]';
+select License_Status  ,REGEXP_REPLACE(License_Status   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where License_Status REGEXP '[^[:ascii:]]';
+select Registration_Valid_Till  ,REGEXP_REPLACE(Registration_Valid_Till   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Registration_Valid_Till REGEXP '[^[:ascii:]]';
+select person_phone  ,REGEXP_REPLACE(person_phone   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where person_phone REGEXP '[^[:ascii:]]';
+select raw_Email_Work  ,REGEXP_REPLACE(raw_Email_Work   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where raw_Email_Work REGEXP '[^[:ascii:]]';
+select Email_Work  ,REGEXP_REPLACE(Email_Work   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Email_Work REGEXP '[^[:ascii:]]';
+select Email_Work_flag  ,REGEXP_REPLACE(Email_Work_flag   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Email_Work_flag REGEXP '[^[:ascii:]]';
+select linkedin_Url_1  ,REGEXP_REPLACE(linkedin_Url_1   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where linkedin_Url_1 REGEXP '[^[:ascii:]]';
+select taxonomy_code  ,REGEXP_REPLACE(taxonomy_code   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where taxonomy_code REGEXP '[^[:ascii:]]';
+select license_number  ,REGEXP_REPLACE(license_number   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where license_number REGEXP '[^[:ascii:]]';
+select Years_Of_Experience  ,REGEXP_REPLACE(Years_Of_Experience   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Years_Of_Experience REGEXP '[^[:ascii:]]';
+select Sub_Specialties  ,REGEXP_REPLACE(Sub_Specialties   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Sub_Specialties REGEXP '[^[:ascii:]]';
+select Clinical_Interests  ,REGEXP_REPLACE(Clinical_Interests   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Clinical_Interests REGEXP '[^[:ascii:]]';
+select Academic_Affiliations  ,REGEXP_REPLACE(Academic_Affiliations   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Academic_Affiliations REGEXP '[^[:ascii:]]';
+select Language_Known  ,REGEXP_REPLACE(Language_Known   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Language_Known REGEXP '[^[:ascii:]]';
+select Year_Completed  ,REGEXP_REPLACE(Year_Completed   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Year_Completed REGEXP '[^[:ascii:]]';
+select Qualification  ,REGEXP_REPLACE(Qualification   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Qualification REGEXP '[^[:ascii:]]';
+select Professional_Memberships  ,REGEXP_REPLACE(Professional_Memberships   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Professional_Memberships REGEXP '[^[:ascii:]]';
+select Doctor_Reviews  ,REGEXP_REPLACE(Doctor_Reviews   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Doctor_Reviews REGEXP '[^[:ascii:]]';
+select Doctor_Star_Rating  ,REGEXP_REPLACE(Doctor_Star_Rating   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Doctor_Star_Rating REGEXP '[^[:ascii:]]';
+select Doctor_Star_Rating_range  ,REGEXP_REPLACE(Doctor_Star_Rating_range   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Doctor_Star_Rating_range REGEXP '[^[:ascii:]]';
+select Appointment_Number  ,REGEXP_REPLACE(Appointment_Number   ,'[^[:ascii:]]',"") from healthcare.stg_hc_raw   where Appointment_Number REGEXP '[^[:ascii:]]';
+
+
+update  healthcare.stg_hc_raw 
+set address_line1 =REGEXP_REPLACE(address_line1,'[^[:ascii:]]',"")
+WHERE address_line1  REGEXP '[^[:ascii:]]';
+
+
+update healthcare.stg_hc_raw 
+set raw_company_rank=500
+where Specialist_Services is not null and speciality is not null and Company_Phone_1 is not null  
+and Company_Email is not null  and Email_Work  is not null 
+and country in ("England", "Northern Ireland", "Scotland", "Wales");-- 41,843
+
+update healthcare.stg_hc_raw 
+set raw_company_rank=450
+where Specialist_Services is not null  and Company_Phone_1 is not null  
+and (raw_company_rank!=500  or raw_company_rank is null ) and 
+Company_Email is not null  and Email_Work  is not null 
+and country in ("England", "Northern Ireland", "Scotland", "Wales");-- 41,843
+
+update healthcare.stg_hc_raw 
+set raw_company_rank=400
+where Specialist_Services is not null and Company_Phone_1 is not null  
+and Company_Email is not null  and Email_Work  is  null 
+and country in ("England", "Northern Ireland", "Scotland", "Wales");-- 122,067
+
+
+update healthcare.stg_hc_raw 
+set raw_company_rank=300
+where (raw_company_rank not in (450,500) or raw_company_rank is null ) and Specialist_Services is not null 
+and (Company_Phone_1 is not null  or Company_Email is not null ) and Email_Work  is not  null 
+and country in ("England", "Northern Ireland", "Scotland", "Wales");-- 227,109
+
+update healthcare.stg_hc_raw 
+set raw_company_rank=200
+where (raw_company_rank!=400 or raw_company_rank is null ) and Specialist_Services is not null 
+and (Company_Phone_1 is not null  or Company_Email is not null ) and 
+Email_Work  is  null 
+and country in ("England", "Northern Ireland", "Scotland", "Wales");-- 227,109
+
+update healthcare.stg_hc_raw  
+set raw_company_rank =100
+where (raw_company_rank not in (500,450,400,300,200) or raw_company_rank is null ) and src_tag in ("GR","hsp");
+
+update healthcare.stg_hc_raw  
+set raw_company_rank =50
+where (raw_company_rank not in (500,450,400,300,200,100) or raw_company_rank is null ) and src_tag ="594k_mr";
+
+update healthcare.stg_hc_raw  
+set raw_company_rank =10
+where (raw_company_rank not in (500,450,400,300,200,100,50) or raw_company_rank is null ) ;
+
+
+
+
+
+update healthcare.stg_hc_raw 
+set raw_people_rank=500
+where Specialist_Services is not null and speciality is not null and Company_Phone_1 is not null  
+and Company_Email is not null  and Email_Work  is not null 
+and country in ("England", "Northern Ireland", "Scotland", "Wales");-- 41,843
+
+update healthcare.stg_hc_raw 
+set raw_people_rank=450
+where speciality is not null and Company_Phone_1 is not null  
+and Company_Email is not null  and Email_Work  is not null 
+and country in ("England", "Northern Ireland", "Scotland", "Wales");-- 41,843
+
+
+
+update healthcare.stg_hc_raw 
+set raw_people_rank=400
+where speciality is not null and Company_Phone_1 is not null  
+and Email_Work  is not null and Company_Email is null
+and country in ("England", "Northern Ireland", "Scotland", "Wales");-- 28,398
+
+
+update healthcare.stg_hc_raw 
+set raw_people_rank=300
+where (raw_people_rank not in (450,500) or raw_people_rank is null )  and speciality is not null
+and (Company_Phone_1 is not null or Email_Work is not null ) 
+and Company_Email is not null  
+and country in ("England", "Northern Ireland", "Scotland", "Wales");
+
+update healthcare.stg_hc_raw 
+set raw_people_rank=200
+where (raw_people_rank!=400 or raw_people_rank is null )  and speciality is not null
+and (Company_Phone_1 is not null or Email_Work  is not null ) 
+and Company_Email is null  
+and country in ("England", "Northern Ireland", "Scotland", "Wales");
+
+update healthcare.stg_hc_raw  
+set raw_people_rank =100
+where (raw_people_rank not in (500,450,400,300,200) or raw_people_rank is null) and src_tag in ("GR","hsp");
+
+update healthcare.stg_hc_raw  
+set raw_people_rank =50
+where (raw_people_rank not in (500,450,400,300,200,100) or raw_people_rank is null) and src_tag ="594k_mr";
+
+update healthcare.stg_hc_raw  
+set raw_people_rank =10
+where (raw_people_rank not in (500,450,400,300,200,100,50) or raw_people_rank is null )  ;
+
+update healthcare.stg_hc_raw
+set raw_company_rank=650
+where (hospital_name like "%Alder Hey Childrens Hospital%" or 
+hospital_name like "%Bradford Royal Infirmary%" or 
+hospital_name like "%University Hospital Of Wales%" or 
+hospital_name like "%Chelsea And Westminster Hospital%" or 
+hospital_name like "%The Christie Nhs Foundation Trust%" or 
+hospital_name like "%Addenbrookes Hospital%" or 
+hospital_name like "%Epsom Hospital%" or 
+hospital_name like "%George Eliot Hospital%" or 
+hospital_name like "%Gloucestershire Royal Hospital%" or 
+hospital_name like "%Guys Hospital%" or 
+hospital_name like "%Hull Royal Infirmary%" or 
+hospital_name like "%St Marys Hospital%" or 
+hospital_name like "%Kings College Hospital%" or 
+hospital_name like "%Leeds General Infirmary%" or 
+hospital_name like "%Liverpool Heart And Chest Hospital%" or 
+hospital_name like "%Milton Keynes University Hospital%" or 
+hospital_name like "%Moorfields Eye Hospital%" or 
+hospital_name like "%Glasgow Royal Infirmary%" or 
+hospital_name like "%Royal Infirmary Of Edinburgh%" or 
+hospital_name like "%Alnwick Infirmary%" or 
+hospital_name like "%Nottingham City Hospital%" or 
+hospital_name like "%John Radcliffe Hospital%" or 
+hospital_name like "%Royal National Orthopaedic Hospital%" or 
+hospital_name like "%North Devon District Hospital%" or 
+hospital_name like "%Royal Free Hospital%" or 
+hospital_name like "%The Royal Marsden Hospital%" or 
+hospital_name like "%Royal United Hospital%" or 
+hospital_name like "%The James Cook University Hospital%" or 
+hospital_name like "%St Georges Hospital%" or 
+hospital_name like "%Northern General Hospital%" or 
+hospital_name like "%Sandwell General Hospital%" or 
+hospital_name like "%University College Hospital%" or 
+hospital_name like "%Good Hope Hospital%" or 
+hospital_name like "%University Hospital Coventry & Warwickshire%" or 
+hospital_name like "%Royal Bournemouth Hospital%" or 
+hospital_name like "%Queens Hospital%" or 
+hospital_name like "%Leicester General Hospital%" or 
+hospital_name like "%Worcestershire Royal Hospital%" or 
+hospital_name like "%York Hospital%" or 
+hospital_name like "%Royal Victoria Hospital%" or 
+hospital_name like "%Bristol Royal Infirmary%" or 
+hospital_name like "%Great Ormond Street Hospital For Children%" or 
+hospital_name like "%Royal Gwent Hospital%" or 
+hospital_name like "%Aberdeen Royal Infirmary%" or 
+hospital_name like "%Ninewells Hospital%" or 
+hospital_name like "%Northampton General Hospital%" or 
+hospital_name like "%Morriston Hospital%") and raw_company_rank=500
+
+
+update healthcare.stg_hc_raw
+set raw_company_rank=600
+where (hospital_name like "%Guy’s & St Thomas%" or hospital_name like "%University College%" or hospital_name like "%King’s College%" or 
+hospital_name like "%Imperial College Healthcare%" or hospital_name like "%Great Ormond Street%" or hospital_name like "%Royal Marsden%" 
+or hospital_name like "%Moorfields Eye%" or hospital_name like "%Chelsea & Westminster%" or hospital_name like "%St George’s University%"
+or hospital_name like "%Royal Free London%" or hospital_name like "%Addenbrooke’s%" or hospital_name like "%John Radcliffe%" or 
+hospital_name like "%Royal National Orthopaedic%" or hospital_name like "%Epsom & St Helier University%" or 
+hospital_name like "%Milton Keynes University%" or hospital_name like "%University Hospital%" or hospital_name like "%Royal Derby%" or
+hospital_name like "%Burton Hospital%" or hospital_name like "%Sandwell & West Birmingham%" or hospital_name like "%Sandwell%" or
+hospital_name like "%West Birmingham%" or hospital_name like "%Worcestershire Acute Hospital%" or hospital_name like "%Acute Hospital%" or
+hospital_name like "%Northampton General Hospital%" or hospital_name like "%General Hospital%" or hospital_name like "%George Eliot%" or
+hospital_name like "%The Christie%" or hospital_name like "%Liverpool Heart & Chest%" or hospital_name like "%Alder Hey Children%" or 
+hospital_name like "%Sheffield Teaching%" or hospital_name like "%Leeds Teaching%" or hospital_name like "%Hull University Teaching%" or
+hospital_name like "%York & Scarborough Teaching%" or hospital_name like "%Bradford Teaching%" or hospital_name like "%South Tees%" or 
+hospital_name like "%Northumbria Healthcare%" or hospital_name like "%Gloucestershire%" or hospital_name like "%Royal United%" or 
+hospital_name like "%Royal Devon University%" or hospital_name like "%Queen Elizabeth University%" OR hospital_name like "%Royal Infirmary%" or
+hospital_name like "%Ninewells Hospital%" OR hospital_name like "%Medical School%" OR hospital_name like "%Aberdeen Royal Infirmary%" OR 
+hospital_name like "%Western General%" OR hospital_name like "%Morriston%" OR hospital_name like "%Royal Gwent%" OR 
+hospital_name like "%Royal Victoria %" OR hospital_name like "%Belfast City%" or HOSPITAL_NAME LIKE "%London Clinic%" OR 
+HOSPITAL_NAME LIKE "%HCA Healthcare%" OR HOSPITAL_NAME LIKE "%Princess Grace Hospital%" OR HOSPITAL_NAME LIKE "%Harley Street Clinic%" OR 
+HOSPITAL_NAME LIKE "%King Edward VII’s Hospital%" OR HOSPITAL_NAME LIKE "%London Bridge Hospital%" OR HOSPITAL_NAME LIKE "%Lister Hospital%" or
+HOSPITAL_NAME LIKE "%Bupa Cromwell%" OR HOSPITAL_NAME LIKE "%The Wellington%" OR HOSPITAL_NAME LIKE "%OneWelbeck Clinic%" OR 
+HOSPITAL_NAME LIKE "%Chelsea Outpatient%" OR HOSPITAL_NAME LIKE "%The Dermatology Clinic%" OR HOSPITAL_NAME LIKE "%Chelsea & Westminster Health Clinic%" OR 
+HOSPITAL_NAME LIKE "%Chelsea Health Clinic%" OR HOSPITAL_NAME LIKE "%Westminster Health Clinic%" OR HOSPITAL_NAME LIKE "%London Orthopaedic Clinic%"
+OR HOSPITAL_NAME LIKE "%London Psychiatry Clinic%" OR HOSPITAL_NAME LIKE "%Barts Medical Clinic%" OR HOSPITAL_NAME LIKE "%West End Medical Clinic%" 
+or HOSPITAL_NAME LIKE "%London CLINIC%" OR HOSPITAL_NAME LIKE "%HCA Healthcare%" OR HOSPITAL_NAME LIKE "%The Harley Street%" 
+OR HOSPITAL_NAME LIKE "%King Edward VII’s Hospital%" OR HOSPITAL_NAME LIKE "%London Bridge Hospital%" OR HOSPITAL_NAME LIKE "%Lister Hospital (HCA)%" or
+HOSPITAL_NAME LIKE "%Bupa Cromwell Hospital%" OR HOSPITAL_NAME LIKE "%Wellington Hospital%" OR HOSPITAL_NAME LIKE "%OneWelbeck CLINIC%" OR 
+HOSPITAL_NAME LIKE "%Chelsea Outpatients%" OR HOSPITAL_NAME LIKE "%Dermatology Clinic%" OR HOSPITAL_NAME LIKE "%Chelsea & Westminster Health%" OR 
+HOSPITAL_NAME LIKE "%London Orthopaedic%" OR HOSPITAL_NAME LIKE "%London Psychiatry%" OR HOSPITAL_NAME LIKE "%Barts Medical%" OR 
+HOSPITAL_NAME LIKE "%West End Medical%" OR HOSPITAL_NAME LIKE "%BMI The Park Hospital%" OR HOSPITAL_NAME LIKE "%Nottingham City Hospital%" OR 
+HOSPITAL_NAME LIKE "%Bupa Midlands Orthopaedic%" OR HOSPITAL_NAME LIKE "%Derby CLINIC%" OR HOSPITAL_NAME LIKE "%Spire Parkway Hospital%" 
+OR HOSPITAL_NAME LIKE "%New Hall Hospital%" OR HOSPITAL_NAME LIKE "%Heart of England Private%" 
+OR HOSPITAL_NAME LIKE "%Warwickshire Clinic Health Centre%" OR HOSPITAL_NAME LIKE "%Orthopaedic CLINIC%"
+OR HOSPITAL_NAME LIKE "%Midlands Psychiatric%" OR HOSPITAL_NAME LIKE "%Spire Manchester Hospital%" 
+OR HOSPITAL_NAME LIKE "%Christie Private Care%" OR HOSPITAL_NAME LIKE "%Liverpool Orthopaedic%" OR HOSPITAL_NAME LIKE "%Alderley Edge Medical%" OR 
+HOSPITAL_NAME LIKE "%York Clinic for Women’s Health%" OR HOSPITAL_NAME LIKE "%Newcastle Private Health%" 
+OR HOSPITAL_NAME LIKE "%Leeds Medical & Diagnostic Centre%" OR HOSPITAL_NAME LIKE "%Bradford Health Medical%" or
+HOSPITAL_NAME LIKE "%Hull Private Clinic Network%" OR HOSPITAL_NAME LIKE "%Blackburn Specialist Shape%" OR HOSPITAL_NAME LIKE "%Bupa South West Orthopaedics%" OR HOSPITAL_NAME LIKE "%Spire Bristol Hospital%" OR HOSPITAL_NAME LIKE "%Royal United Private%" OR HOSPITAL_NAME LIKE "%South West Women’s Health%" OR HOSPITAL_NAME LIKE "%Bath Dental & Wellness%" OR HOSPITAL_NAME LIKE "%South West Dermatology%" OR HOSPITAL_NAME LIKE "%Edinburgh CLINIC%" OR HOSPITAL_NAME LIKE "%Glasgow Health Centre%" OR HOSPITAL_NAME LIKE "%Aberdeen Private%" OR HOSPITAL_NAME LIKE "%Scotland Orthopaedic & Sports%" OR HOSPITAL_NAME LIKE "%Cardiff Clinic & Diagnostics%" OR HOSPITAL_NAME LIKE "%Wales Sports Injury%" OR HOSPITAL_NAME LIKE "%North Wales Private Medical Centre%" OR HOSPITAL_NAME LIKE "%Belfast Health & Wellness%" or HOSPITAL_NAME LIKE "%Brendoncare%" OR HOSPITAL_NAME LIKE "%Life Story%" OR HOSPITAL_NAME LIKE "%Riseborough%" OR HOSPITAL_NAME LIKE "%Agincare%" OR HOSPITAL_NAME LIKE "%Advinia%" OR HOSPITAL_NAME LIKE "%SanctuarY%" OR HOSPITAL_NAME LIKE "%Oakhill%" OR HOSPITAL_NAME LIKE "%Signature Care%" OR HOSPITAL_NAME LIKE "%Care UK%" OR HOSPITAL_NAME LIKE "%Four Seasons%" OR HOSPITAL_NAME LIKE "%Anchor Hanover%" OR HOSPITAL_NAME LIKE "%Barchester%" OR HOSPITAL_NAME LIKE "%HC-One%" OR HOSPITAL_NAME LIKE "%Anchor Hanover%" OR HOSPITAL_NAME LIKE "%Bupa%" OR HOSPITAL_NAME LIKE "%Barts Heart Centre%" OR HOSPITAL_NAME LIKE "%Guy’s & St Thomas%" OR HOSPITAL_NAME LIKE "%Central London%" OR HOSPITAL_NAME LIKE "%Surrey cardiac units %" OR HOSPITAL_NAME LIKE "%One Heart Clinic%" OR HOSPITAL_NAME LIKE "%Spire Bristol%" OR HOSPITAL_NAME LIKE "%Private Cardiology %" OR HOSPITAL_NAME LIKE "%Bridge Clinic%" OR HOSPITAL_NAME LIKE "%Birmingham Heart%" OR HOSPITAL_NAME LIKE "%One Heart Clinic%" OR HOSPITAL_NAME LIKE "%Northern Heart Centre%" OR HOSPITAL_NAME LIKE "%Aintree Cardiac Centre%" OR HOSPITAL_NAME LIKE "%Aintree NHS Trust%" OR HOSPITAL_NAME LIKE "%Leeds Cardiology Network%" OR HOSPITAL_NAME LIKE "%Sheffield Cardiology Network%" OR HOSPITAL_NAME LIKE "%Western GeneraL%" OR HOSPITAL_NAME LIKE "%Royal Infirmary%" OR HOSPITAL_NAME LIKE "%Queen Elizabeth%" OR HOSPITAL_NAME LIKE "%University Hospital%" 
+OR HOSPITAL_NAME LIKE "%Morriston Cardiac Centre%" OR HOSPITAL_NAME LIKE "%Royal Victoria Hospital%" 
+OR HOSPITAL_NAME LIKE "%Belfast City Hospital%") and raw_company_rank=500
+
+
+
+
+
+update healthcare.stg_hc_raw 
+set people_rank=raw_people_rank+((case when Registration_Body is not null then 1 else 0 end + case when  linkedin_url_1 is not null then 1 else 0 end +
+case when Years_Of_Experience is not null then 1 else 0 end + case when Role_Title is not null then 1 else 0 end + 
+case when Qualification is not null then 1 else 0 end + case when Language_Known is not null then 1 else 0 end + case when Sub_Specialties is not null then 1 else 0 end 
++ case when Specialist_Services is not null then 1 else 0 end +
+case when Address_Line1 is not null then 1 else 0 end )*(case when Registration_Body is not null then 1 else 0 end + case when  linkedin_url_1 is not null then 1 else 0 end +
+case when Years_Of_Experience is not null then 1 else 0 end + case when Role_Title is not null then 1 else 0 end + 
+case when Qualification is not null then 1 else 0 end + case when Language_Known is not null then 1 else 0 end + case when Sub_Specialties is not null then 1 else 0 end 
++ case when Specialist_Services is not null then 1 else 0 end +
+case when Address_Line1 is not null then 1 else 0 end )) +(case when x_url is not null then 1 else 0 end
++ case when Facebook_Url is not null then 1 else 0 end 
++ case when instagram_url is not null then 1 else 0 end + case when youtube_Url is not null then 1 else 0 end);
+
+
+
+update healthcare.stg_hc_raw 
+set  company_rank=raw_company_rank+((case when Specialist_Services is not null then 1 else 0 end + case when Speciality  is not null then 1 else 0 end + case when Bed_Count>0 then 1 else 0 end + 
+case when Critical_Care_Beds>0  then 1 else 0 end + case when Parking_Spaces=1 then 1 else 0 end + case when provider_type is not null then 1 else 0 end + case when Site_Type is not null then 1 else 0 end + 
+case when Google_Industry is not null then 1 else 0 end + case when Provider_Type is not null then 1 else 0 end +
+case when Address_Line1 is not null then 1 else 0 end + case when Full_Name is not null then 1 else 0 end  )*(case when Specialist_Services is not null then 1 else 0 end + case when Speciality  is not null then 1 else 0 end +
+case when Bed_Count>0 then 1 else 0 end + 
+case when Critical_Care_Beds>0  then 1 else 0 end + case when Parking_Spaces=1 then 1 else 0 end + case when provider_type is not null then 1 else 0 end + case when Site_Type is not null then 1 else 0 end + 
+case when Google_Industry is not null then 1 else 0 end + case when Provider_Type is not null then 1 else 0 end +
+case when Address_Line1 is not null then 1 else 0 end + case when Full_Name is not null then 1 else 0 end  ))+(
+case when x_url is not null then 1 else 0 end + case when Facebook_Url is not null then 1 else 0 end 
++ case when instagram_url is not null then 1 else 0 end + case when youtube_Url is not null then 1 else 0 end) ;
+
+update healthcare.stg_hc_raw
+set Provider_Type="NHS"
+where Website_Url like "%.nhs.%" 
+and Provider_Type is null ;--  5,798 
+
+update healthcare.stg_hc_raw  a
+set index_flag=null ;
+
+
+update healthcare.stg_hc_raw  a
+set index_flag=2
+where  exists (select 1 from healthcare.hc_raw b where a.Hospital_Name=b.Hospital_Name
+and a.zipcode =b.zipcode and a.First_Name =b.First_Name and a.Last_Name =b.Last_Name and a.Role_Title =b.Role_Title );
+
+
+update healthcare.stg_hc_raw  a
+set index_flag=2
+where index_flag is null and exists (select 1 from  healthcare.hc_raw  b where a.Hospital_Name=b.Hospital_Name and a.zipcode =b.zipcode 
+and a.First_Name =b.First_Name and a.Last_Name =b.Last_Name  );
+
+-- alter table infy_analysis.hc_raw_0401
+-- add column id_b int ;
+
+create temporary table infy_analysis.id_0101
+select a.id,b.id as b_id from healthcare.stg_hc_raw a 
+join healthcare.hc_raw b 
+on a.Hospital_Name=b.Hospital_Name
+where a.zipcode =b.zipcode 
+and  a.First_Name =b.First_Name   and a.Last_Name =b.Last_Name  and a.index_flag =2;
+
+/***********/
+
+select * from infy_analysis.hc_raw_0401
+where id_b is not null ;
+
+
+update healthcare.stg_hc_raw a
+join
+infy_analysis.id_0101 b 
+on a.id=b.id
+set a.id_b=b_id;
+
+insert into healthcare.hc_raw(Hospital_Name, Site_Type, Site_Category, Full_Address, raw_address_Line1, raw_address_Line2, Address_Line1, Address_Line2, City_Town, state,
+zipcode, Region, Country, Location_Type, raw_Company_Phone_1, raw_Company_Phone_2, Company_Phone_1, Company_Phone_1_flag, Company_Phone_2,
+Company_Phone_2_flag, raw_Company_fax_number, Company_fax_number, Company_fax_number_flag, Website_Url, raw_Company_Email, Company_Email,
+Company_Email_flag, Google_Industry, clinic_hospital_available_hours, Clinic_Hospital_Reviews, Clinic_Hospital_Star_Rating, 
+Clinic_Hospital_Star_Rating_range, Linkedin_Url, Facebook_Url, instagram_url, Youtube_url, X_Url, Employee_Size, Employee_Range, 
+Revenue_Size, Revenue_Range, Provider_Name, Provider_Type, provider_Region, Bed_Count, Bed_Count_Range, Critical_Care_Beds,
+critical_care_beds_range, Theatres_Count, Theatres_Count_range, Emergency_Department, Maternity_Services, Specialist_Services, Parking_Spaces,
+parking_spaces_range, Helipad_Flag, Incorporated_Date, Entity_Registration_Number, Entity_Registration_Body, Vat_Number, 
+Full_Name, First_Name, Last_Name, middle_Name, Professional_Type, Role_Title, role_title_level, role_title_priority, 
+role_title_function, Speciality, Registration_Number, Registration_Body, License_Status, Registration_Valid_Till, person_phone, raw_Email_Work,
+Email_Work, Email_Work_flag, linkedin_Url_1, taxonomy_code, license_number, Years_Of_Experience, Years_Of_Experience_range, Sub_Specialties, 
+Clinical_Interests, Academic_Affiliations, Language_Known, Year_Completed, Qualification, Professional_Memberships, Doctor_Reviews, Doctor_Star_Rating,
+Doctor_Star_Rating_range, Appointment_Number, Source_Link, clinic_hospital_opening_hours, 
+clinic_hospital_closing_hours, flag, Company_Phone_1_dnc, Company_Phone_2_dnc, company_mailable_flag, company_exclude_flag, people_exclude_flag, 
+src_tag, people_only_flag, company_rank, raw_company_rank, people_rank, raw_people_rank, 
+professional_flag, executive_flag, care_home_flag, hospital_flag, clinic_flag, Cardiology_flag)
+select Hospital_Name, Site_Type, Site_Category, Full_Address, raw_address_Line1, raw_address_Line2, Address_Line1, Address_Line2, City_Town, state,
+zipcode, Region, Country, Location_Type, raw_Company_Phone_1, raw_Company_Phone_2, Company_Phone_1, Company_Phone_1_flag, Company_Phone_2,
+Company_Phone_2_flag, raw_Company_fax_number, Company_fax_number, Company_fax_number_flag, Website_Url, raw_Company_Email, Company_Email,
+Company_Email_flag, Google_Industry, clinic_hospital_available_hours, Clinic_Hospital_Reviews, Clinic_Hospital_Star_Rating, 
+Clinic_Hospital_Star_Rating_range, Linkedin_Url, Facebook_Url, instagram_url, Youtube_url, X_Url, Employee_Size, Employee_Range, 
+Revenue_Size, Revenue_Range, Provider_Name, Provider_Type, provider_Region, Bed_Count, Bed_Count_Range, Critical_Care_Beds,
+critical_care_beds_range, Theatres_Count, Theatres_Count_range, Emergency_Department, Maternity_Services, Specialist_Services, Parking_Spaces,
+parking_spaces_range, Helipad_Flag, Incorporated_Date, Entity_Registration_Number, Entity_Registration_Body, Vat_Number, 
+Full_Name, First_Name, Last_Name, middle_Name, Professional_Type, Role_Title, role_title_level, role_title_priority, 
+role_title_function, Speciality, Registration_Number, Registration_Body, License_Status, Registration_Valid_Till, person_phone, raw_Email_Work,
+Email_Work, Email_Work_flag, linkedin_Url_1, taxonomy_code, license_number, Years_Of_Experience, Years_Of_Experience_range, Sub_Specialties, 
+Clinical_Interests, Academic_Affiliations, Language_Known, Year_Completed, Qualification, Professional_Memberships, Doctor_Reviews, Doctor_Star_Rating,
+Doctor_Star_Rating_range, Appointment_Number, Source_Link, clinic_hospital_opening_hours, 
+clinic_hospital_closing_hours, flag, Company_Phone_1_dnc, Company_Phone_2_dnc, company_mailable_flag, company_exclude_flag, people_exclude_flag, 
+src_tag, people_only_flag, company_rank, raw_company_rank, people_rank, raw_people_rank, 
+professional_flag, executive_flag, care_home_flag, hospital_flag, clinic_flag, Cardiology_flag from  healthcare.stg_hc_raw
+where index_flag is null ;
+
+
+update healthcare.hc_raw a 
+join healthcare.stg_hc_raw b 
+on a.id=b.id_b
+set  a.Site_Type=b.Site_Type,
+a.Site_Category=b.Site_Category,
+a.Full_Address=b.Full_Address,
+a.raw_address_Line1=b.raw_address_Line1,
+a.raw_address_Line2=b.raw_address_Line2,
+a.Address_Line1=b.Address_Line1,
+a.Address_Line2=b.Address_Line2,
+a.City_Town=b.City_Town,
+a.state=b.state,
+a.zipcode=b.zipcode,
+a.Region=b.Region,
+a.Country=b.Country,
+a.Location_Type=b.Location_Type,
+a.raw_Company_Phone_1=b.raw_Company_Phone_1,
+a.raw_Company_Phone_2=b.raw_Company_Phone_2,
+a.Company_Phone_1=b.Company_Phone_1,
+a.Company_Phone_1_flag=b.Company_Phone_1_flag,
+a.Company_Phone_2=b.Company_Phone_2,
+a.Company_Phone_2_flag=b.Company_Phone_2_flag,
+a.raw_Company_fax_number=b.raw_Company_fax_number,
+a.Company_fax_number=b.Company_fax_number,
+a.Company_fax_number_flag=b.Company_fax_number_flag,
+a.Website_Url=b.Website_Url,
+a.raw_Company_Email=b.raw_Company_Email,
+a.Company_Email=b.Company_Email,
+a.Company_Email_flag=b.Company_Email_flag,
+a.Google_Industry=b.Google_Industry,
+a.clinic_hospital_available_hours=b.clinic_hospital_available_hours,
+a.Clinic_Hospital_Reviews=b.Clinic_Hospital_Reviews,
+a.Clinic_Hospital_Star_Rating=b.Clinic_Hospital_Star_Rating,
+a.Clinic_Hospital_Star_Rating_range=b.Clinic_Hospital_Star_Rating_range,
+a.Linkedin_Url=b.Linkedin_Url,
+a.Facebook_Url=b.Facebook_Url,
+a.instagram_url=b.instagram_url,
+a.Youtube_url=b.Youtube_url,
+a.X_Url=b.X_Url,
+a.Employee_Size=b.Employee_Size,
+a.Employee_Range=b.Employee_Range,
+a.Revenue_Size=b.Revenue_Size,
+a.Revenue_Range=b.Revenue_Range,
+a.Provider_Name=b.Provider_Name,
+a.Provider_Type=b.Provider_Type,
+a.provider_Region=b.provider_Region,
+a.Bed_Count=b.Bed_Count,
+a.Bed_Count_Range=b.Bed_Count_Range,
+a.Critical_Care_Beds=b.Critical_Care_Beds,
+a.critical_care_beds_range=b.critical_care_beds_range,
+a.Theatres_Count=b.Theatres_Count,
+a.Theatres_Count_range=b.Theatres_Count_range,
+a.Emergency_Department=b.Emergency_Department,
+a.Maternity_Services=b.Maternity_Services,
+a.Specialist_Services=b.Specialist_Services,
+a.Parking_Spaces=b.Parking_Spaces,
+a.parking_spaces_range=b.parking_spaces_range,
+a.Helipad_Flag=b.Helipad_Flag,
+a.Incorporated_Date=b.Incorporated_Date,
+a.Entity_Registration_Number=b.Entity_Registration_Number,
+a.Entity_Registration_Body=b.Entity_Registration_Body,
+a.Vat_Number=b.Vat_Number,
+a.Full_Name=b.Full_Name,
+a.First_Name=b.First_Name,
+a.Last_Name=b.Last_Name,
+a.middle_Name=b.middle_Name,
+a.Professional_Type=b.Professional_Type,
+a.Role_Title=b.Role_Title,
+a.role_title_level=b.role_title_level,
+a.role_title_priority=b.role_title_priority,
+a.role_title_function=b.role_title_function,
+a.Speciality=b.Speciality,
+a.Registration_Number=b.Registration_Number,
+a.Registration_Body=b.Registration_Body,
+a.License_Status=b.License_Status,
+a.Registration_Valid_Till=b.Registration_Valid_Till,
+a.person_phone=b.person_phone,
+a.raw_Email_Work=b.raw_Email_Work,
+a.Email_Work=b.Email_Work,
+a.Email_Work_flag=b.Email_Work_flag,
+a.linkedin_Url_1=b.linkedin_Url_1,
+a.taxonomy_code=b.taxonomy_code,
+a.license_number=b.license_number,
+a.Years_Of_Experience=b.Years_Of_Experience,
+a.Years_Of_Experience_range=b.Years_Of_Experience_range,
+a.Sub_Specialties=b.Sub_Specialties,
+a.Clinical_Interests=b.Clinical_Interests,
+a.Academic_Affiliations=b.Academic_Affiliations,
+a.Language_Known=b.Language_Known,
+a.Year_Completed=b.Year_Completed,
+a.Qualification=b.Qualification,
+a.Professional_Memberships=b.Professional_Memberships,
+a.Doctor_Reviews=b.Doctor_Reviews,
+a.Doctor_Star_Rating=b.Doctor_Star_Rating,
+a.Doctor_Star_Rating_range=b.Doctor_Star_Rating_range,
+a.Appointment_Number=b.Appointment_Number,
+a.Source_Link=b.Source_Link,
+a.clinic_hospital_opening_hours=b.clinic_hospital_opening_hours,
+a.clinic_hospital_closing_hours=b.clinic_hospital_closing_hours,
+a.Company_Phone_1_dnc=b.Company_Phone_1_dnc,
+a.Company_Phone_2_dnc=b.Company_Phone_2_dnc,
+a.company_mailable_flag=b.company_mailable_flag,
+a.company_exclude_flag=b.company_exclude_flag,
+a.people_exclude_flag=b.people_exclude_flag,
+a.people_only_flag=b.people_only_flag,
+a.company_rank=b.company_rank,
+a.raw_company_rank=b.raw_company_rank,
+a.people_rank=b.people_rank,
+a.raw_people_rank=b.raw_people_rank,
+a.professional_flag=b.professional_flag,
+a.executive_flag=b.executive_flag,
+a.care_home_flag=b.care_home_flag,
+a.hospital_flag=b.hospital_flag,
+a.clinic_flag=b.clinic_flag,
+a.Cardiology_flag=b.Cardiology_flag
+where b.index_flag =2;
+
+update healthcare.stg_hc_raw  a
+set index_flag=3
+where index_flag is null and  exists (select 1 from healthcare.hc_raw b where a.Hospital_Name=b.Hospital_Name
+and a.zipcode =b.zipcode and not(a.Site_Type<=>b.Site_Type and 
+a.Site_Category<=>b.Site_Category and 
+a.Full_Address<=>b.Full_Address and 
+a.raw_address_Line1<=>b.raw_address_Line1 and 
+a.raw_address_Line2<=>b.raw_address_Line2 and 
+a.Address_Line1<=>b.Address_Line1 and 
+a.Address_Line2<=>b.Address_Line2 and 
+a.City_Town<=>b.City_Town and 
+a.state<=>b.state and 
+a.zipcode<=>b.zipcode and 
+a.Region<=>b.Region and 
+a.Country<=>b.Country and 
+a.Location_Type<=>b.Location_Type and 
+a.raw_Company_Phone_1<=>b.raw_Company_Phone_1 and 
+a.raw_Company_Phone_2<=>b.raw_Company_Phone_2 and 
+a.Company_Phone_1<=>b.Company_Phone_1 and 
+a.Company_Phone_1_flag<=>b.Company_Phone_1_flag and 
+a.Company_Phone_2<=>b.Company_Phone_2 and 
+a.Company_Phone_2_flag<=>b.Company_Phone_2_flag and 
+a.raw_Company_fax_number<=>b.raw_Company_fax_number and 
+a.Company_fax_number<=>b.Company_fax_number and 
+a.Company_fax_number_flag<=>b.Company_fax_number_flag and 
+a.Website_Url<=>b.Website_Url and 
+a.raw_Company_Email<=>b.raw_Company_Email and 
+a.Company_Email<=>b.Company_Email and 
+a.Company_Email_flag<=>b.Company_Email_flag and 
+a.Google_Industry<=>b.Google_Industry and 
+a.clinic_hospital_available_hours<=>b.clinic_hospital_available_hours and 
+a.Clinic_Hospital_Reviews<=>b.Clinic_Hospital_Reviews and 
+a.Clinic_Hospital_Star_Rating<=>b.Clinic_Hospital_Star_Rating and 
+a.Clinic_Hospital_Star_Rating_range<=>b.Clinic_Hospital_Star_Rating_range and 
+a.Linkedin_Url<=>b.Linkedin_Url and 
+a.Facebook_Url<=>b.Facebook_Url and 
+a.instagram_url<=>b.instagram_url and 
+a.Youtube_url<=>b.Youtube_url and 
+a.X_Url<=>b.X_Url and 
+a.Employee_Size<=>b.Employee_Size and 
+a.Employee_Range<=>b.Employee_Range and 
+a.Revenue_Size<=>b.Revenue_Size and 
+a.Revenue_Range<=>b.Revenue_Range and 
+a.Provider_Name<=>b.Provider_Name and 
+a.Provider_Type<=>b.Provider_Type and 
+a.provider_Region<=>b.provider_Region and 
+a.Bed_Count<=>b.Bed_Count and 
+a.Bed_Count_Range<=>b.Bed_Count_Range and 
+a.Critical_Care_Beds<=>b.Critical_Care_Beds and 
+a.critical_care_beds_range<=>b.critical_care_beds_range and 
+a.Theatres_Count<=>b.Theatres_Count and 
+a.Theatres_Count_range<=>b.Theatres_Count_range and 
+a.Emergency_Department<=>b.Emergency_Department and 
+a.Maternity_Services<=>b.Maternity_Services and 
+a.Specialist_Services<=>b.Specialist_Services and 
+a.Parking_Spaces<=>b.Parking_Spaces and 
+a.parking_spaces_range<=>b.parking_spaces_range and 
+a.Helipad_Flag<=>b.Helipad_Flag and 
+a.Incorporated_Date<=>b.Incorporated_Date and 
+a.Entity_Registration_Number<=>b.Entity_Registration_Number and 
+a.Entity_Registration_Body<=>b.Entity_Registration_Body and 
+a.Vat_Number<=>b.Vat_Number and 
+a.clinic_hospital_opening_hours<=>b.clinic_hospital_opening_hours and 
+a.clinic_hospital_closing_hours<=>b.clinic_hospital_closing_hours and 
+a.Company_Phone_1_dnc<=>b.Company_Phone_1_dnc and 
+a.Company_Phone_2_dnc<=>b.Company_Phone_2_dnc and 
+a.company_mailable_flag<=>b.company_mailable_flag and 
+a.company_exclude_flag<=>b.company_exclude_flag and 
+a.people_only_flag<=>b.people_only_flag and 
+a.company_rank<=>b.company_rank and 
+a.raw_company_rank<=>b.raw_company_rank and 
+a.care_home_flag<=>b.care_home_flag and 
+a.hospital_flag<=>b.hospital_flag and 
+a.clinic_flag<=>b.clinic_flag and 
+a.Cardiology_flag<=>b.Cardiology_flag));
+
+
+
+
+create temporary table infy_analysis.id_0101
+select a.id,b.id as b_id from healthcare.stg_hc_raw a 
+join healthcare.hc_raw b 
+on a.Hospital_Name=b.Hospital_Name
+where a.zipcode =b.zipcode 
+and  a.First_Name =b.First_Name   and a.Last_Name =b.Last_Name  and a.index_flag =2;
+
+/***********/
+
+select * from infy_analysis.hc_raw_0401
+where id_b is not null ;
+
+
+update healthcare.hc_raw a
+join
+infy_analysis.id_0101_v1 b 
+on a.id=b.id
+set a.flag1=id_b;
+
+alter table healthcare.hc_raw
+add column flag1 int ;
+
+create temporary table infy_analysis.id_0101_v1
+with cte as (
+select id,Hospital_Name,zipcode,dense_rank() over(partition by hospital_name,zipcode order by company_rank desc,id ) as rnk from healthcare.stg_hc_raw
+where index_flag=3)
+select distinct a.id,b.id as id_b from cte a 
+join healthcare.hc_raw b 
+on a.Hospital_Name=b.Hospital_Name
+where a.zipcode =b.zipcode and a.rnk=1
+
+
+select id_b from infy_analysis.id_0101_v1;
+
+
+
+update infy_prod.do_not_contact a
+join healthcare.hc_raw  b
+on a.domain = b.website_url
+set b.company_exclude_flag = 1
+where (b.company_exclude_flag != 1 or b.company_exclude_flag  is null)
+and a.supression_tag not like '%email%';-- 1
+ 
+update infy_prod.do_not_contact a
+join healthcare.hc_raw  b
+on a.email = b.raw_company_email
+set b.company_exclude_flag  = 1
+where (b.company_exclude_flag != 1 or b.company_exclude_flag  is null) ;-- 0
+ 
+
+update healthcare.hc_raw   a
+join infy_prod.do_not_contact b
+on substring_index(a.raw_company_email,'@',-1)  = b.`domain`
+set a.company_exclude_flag=1
+where (a.company_exclude_flag !=1 or a.company_exclude_flag is null )
+and b.supression_tag not like '%email%'
+and b.supression_date>='2024-01-01';
+
+
+ 
+update infy_prod.do_not_contact a
+join healthcare.hc_raw   b
+on a.domain = b.website_url
+set b.company_exclude_flag  = 1
+where (b.company_exclude_flag != 1 or b.company_exclude_flag  is null)
+and a.supression_tag not like '%email%';
+ 
+ 
+
+ 
+update infy_prod.do_not_contact a
+join healthcare.hc_raw   b
+on a.domain = b.website_url
+set b.people_exclude_flag  = 1
+where (b.people_exclude_flag != 1 or b.people_exclude_flag  is null)
+and a.supression_tag not like '%email%';
+ 
+ 
+update infy_prod.do_not_contact a
+join healthcare.hc_raw  b
+on a.email = b.raw_email_work
+set b.people_exclude_flag  = 1
+where (b.people_exclude_flag != 1 or b.people_exclude_flag  is null) ; -- 35
+ 
+ 
+update infy_prod.do_not_contact a
+join healthcare.hc_raw  b
+on a.PersonLinkedin = b.linkedin_Url_1
+set b.people_exclude_flag  = 1
+where (b.people_exclude_flag != 1 or b.people_exclude_flag  is null);-- 5
+ 
+ 
+update  healthcare.hc_raw  a
+join infy_prod.do_not_contact b
+on substring_index(a.raw_email_work,'@',-1)  = b.`domain`
+set a.people_exclude_flag=1
+where  (a.people_exclude_flag !=1 or a.people_exclude_flag is null )
+and b.supression_tag not like '%email%'
+and b.supression_date>='2024-01-01';
+
+
+-- phone dnc 
+
+update healthcare.hc_raw 
+set Company_Phone_1_dnc=null 
+where Company_Phone_1_dnc is not null ;
+
+update healthcare.hc_raw 
+set Company_Phone_2_dnc=null
+where Company_Phone_2_dnc is not null ;
+
+update healthcare.hc_raw 
+set Company_Phone_1_dnc=1
+where Company_Phone_1_dnc is null and  raw_Company_Phone_1 in (select phone from infy_prod.ctps_phone );
+
+update healthcare.hc_raw 
+set Company_Phone_1_dnc=1
+where Company_Phone_1_dnc is null and  raw_Company_Phone_1 in (select phone from infy_prod.tps_phone );
+
+update healthcare.hc_raw 
+set Company_Phone_2_dnc=1
+where Company_Phone_2_dnc is null and  raw_Company_Phone_2 in (select phone from infy_prod.ctps_phone );
+
+update healthcare.hc_raw 
+set Company_Phone_2_dnc=1
+where Company_Phone_2_dnc is null and  raw_Company_Phone_2 in (select phone from infy_prod.tps_phone );
+
+
+update healthcare.hc_raw 
+set Company_Phone_1=null
+where Company_Phone_1 is not null ;
+
+update healthcare.hc_raw 
+set Company_Phone_2=null 
+where Company_Phone_2 is not null ;
+
+update healthcare.hc_raw 
+set Company_Phone_1_flag=null 
+where Company_Phone_1_flag is not null ;
+
+update healthcare.hc_raw 
+set Company_Phone_2_flag=null 
+where Company_Phone_2_flag is not null ;
+
+update healthcare.hc_raw 
+set company_email_flag=null 
+where company_email_flag is not null ;
+
+update healthcare.hc_raw 
+set Email_Work_flag=null 
+where Email_Work_flag is not null ;
+
+
+
+update  healthcare.hc_raw 
+set Company_Phone_1=concat('+',SUBSTR(raw_Company_Phone_1,1,2),'*******'),Company_Phone_1_flag=1
+where raw_Company_Phone_1 is not null and Company_Phone_1_dnc is null  ;
+
+update  healthcare.hc_raw 
+set Company_Phone_2=concat('+',SUBSTR(raw_Company_Phone_2,1,2),'*******'),Company_Phone_2_flag=1
+where raw_Company_Phone_2 is not null and Company_Phone_2_dnc is null  ;
+
+
+update  healthcare.hc_raw 
+set Company_Email=concat("***@",SUBSTRING_INDEX(raw_Company_Email,'@',-1)),company_email_flag=1
+where raw_Company_Email is not null ;
+
+update  healthcare.hc_raw 
+set Email_Work=concat("***@",SUBSTRING_INDEX(raw_Email_Work,'@',-1)),Email_Work_flag=1
+where raw_Email_Work is not null ;
+
+
+
+update  healthcare.hc_raw
+set executive_flag =0
+where (executive_flag!=0 or executive_flag is null);
+
+update  healthcare.hc_raw
+set professional_flag =0
+where (professional_flag!=0 or professional_flag is null);
+
+update  healthcare.hc_raw
+set executive_flag =1
+where (role_title like "%head%" or 
+role_title  like "%director%" or
+role_title  like "%chief%" or
+role_title  like "%senior%" 
+or role_title  like "%Owner%" or
+role_title  like "%founder%" or 
+role_title  like "%Manager%" 
+or role_title like "%Partner%" or
+role_title like "%President%" or 
+role_title like "%Executive%" OR
+role_title like "% CEO %" or  role_title like "CEO %" or role_title like "% CEO" or 
+role_title like "%CFO%" or role_title like "CFO %" or role_title like "% CFO"  
+or role_title like "%Account%" or 
+role_title like "%Deputy%" 
+or role_title like "%Finance%" 
+or role_title like "%Human%" 
+or role_title like "%Operating%" 
+or role_title like "%Partner%" 
+or role_title like "%Quality%" 
+or role_title like "%Risk%") and First_Name is not null;
+
+
+update  healthcare.hc_raw
+set professional_flag =1
+where executive_flag =0 and First_Name is not null;
+ 
+update healthcare.hc_raw
+set clinic_flag=0 
+where (clinic_flag !=0 or clinic_flag is null ) ;
+ 
+update healthcare.hc_raw
+set care_home_flag=0 
+where  (care_home_flag!=0 or care_home_flag is null) ;
+
+update healthcare.hc_raw
+set Cardiology_flag=0
+where (Cardiology_flag!=0 or Cardiology_flag is null);
+
+
+
+update healthcare.hc_raw
+set hospital_flag=0 
+where (hospital_flag!=0 or hospital_flag is null) ;
+
+
+ 
+update healthcare.hc_raw
+set clinic_flag=1
+where clinic_flag!=1 and  Site_Type regexp "(clinic)";
+ 
+update healthcare.hc_raw
+set care_home_flag=1
+where  care_home_flag!=1 
+and (Site_Type regexp '(Care[ ]?Home|Home[ ]?Care)'  or Speciality regexp '(Care[ ]?Home|Home[ ]?Care)');
+ 
+
+update healthcare.hc_raw
+set care_home_flag=1,index_flag =3
+where  care_home_flag!=1 
+and site_Type in  ("Medical Home Health Care", "Nursing Homes", "Nursing Care", "Assisted Living/Extra Care Housing", "Residential Care Homes", "Specialist Homes", "Respite Care Homes", "Independent Living", "Dementia Care Homes", "Personal Care", "Live-in care", "Palliative & Hospice Care Homes", 
+"Rehabilitation Care", "Palliative & Hospice Care", "Dementia/Alzheimer's Care", "Respite Home Care");
+
+
+update healthcare.hc_raw
+set Cardiology_flag=1 
+where Speciality ="Cardiology";
+
+
+update healthcare.hc_raw
+set hospital_flag=1 
+where (hospital_flag!=1 or hospital_flag is null ) and not(clinic_flag=1 or care_home_flag=1 or Cardiology_flag=1);
+ 
+-- update healthcare.hc_raw
+-- set hospital_flag=0
+-- where hospital_flag=1 and (clinic_flag=1 or care_home_flag=1 or Cardiology_flag=1);
+ 
+update  healthcare.hc_raw
+set Company_fax_number=concat('+',SUBSTR(raw_Company_fax_number,1,2),'*******'),Company_fax_number_flag=1
+where raw_Company_fax_number is not null   ;
+ 
+
+
+
+update  healthcare.hc_raw
+set Professional_Id =id;
+ 
+with cte as (select * ,dense_rank() over(order by Hospital_Name,zipcode ) as rnk 
+from healthcare.hc_raw)
+update cte 
+join healthcare.hc_raw a 
+on cte.id=a.id
+set a.entity_id=cte.rnk
+where a.Hospital_Name is not null ;
+ 
+ 
+update healthcare.hc_raw
+set entity_id=null
+where src_tag ="npi-2";
+ 
+update healthcare.hc_raw
+set company_mailable_flag=1
+where (company_mailable_flag!=1 or  company_mailable_flag is null ) and zipcode not like "f-%|%";
+
+update healthcare.hc_raw
+set company_mailable_flag=0
+where (company_mailable_flag!=0 or company_mailable_flag is null) and (zipcode like "f-%|%" or zipcode  is null );
+
+ 
+update healthcare.hc_raw
+set PEOPLE_only_flag=1
+where (PEOPLE_only_flag!=1 or  PEOPLE_only_flag is null ) and First_Name is not null ;
+ 
+update healthcare.hc_raw
+set PEOPLE_only_flag=0
+where (PEOPLE_only_flag!=0 or PEOPLE_only_flag is null ) and First_Name is null ;
+ 
+update healthcare.hc_raw
+set company_only_flag=0
+where (company_only_flag!=0 or company_only_flag is null );
+ 
+with cte as (
+select *,dense_rank() over(partition by Hospital_Name,zipcode order by people_exclude_flag desc ,executive_flag desc,professional_flag desc ,id) as rnk  from healthcare.hc_raw) 
+update healthcare.hc_raw a 
+join cte
+on a.id =cte.id 
+set a.company_only_flag=1
+where cte.rnk=1 and a.Entity_id is not null ;
+ 
+
+-- alter table healthcare.hc_raw
+-- add column Doctor_Star_Rating_range varchar(50) after Doctor_Star_Rating,
+-- add column Clinic_Hospital_Star_Rating_range varchar(50) after Clinic_Hospital_Star_Rating;
+    
+
+
+update  healthcare.hc_raw 
+set Doctor_Star_Rating_range =CASE WHEN CAST(Doctor_Star_Rating AS DECIMAL(3,2)) BETWEEN 0.1 AND 1.0 THEN '0.1 – 1.0' WHEN CAST(Doctor_Star_Rating AS DECIMAL(3,2)) BETWEEN 1.1 AND 2.0 THEN '1.1 – 2.0' WHEN CAST(Doctor_Star_Rating AS DECIMAL(3,2)) BETWEEN 2.1 AND 3.0 THEN '2.1 – 3.0' WHEN CAST(Doctor_Star_Rating AS DECIMAL(3,2)) BETWEEN 3.1 AND 4.0 THEN '3.1 – 4.0' WHEN CAST(Doctor_Star_Rating AS DECIMAL(3,2)) BETWEEN 4.1 AND 5.0 THEN '4.1 – 5.0' ELSE 'Undefined' end
+where Doctor_Star_Rating is not null ;
+
+update  healthcare.hc_raw 
+set Clinic_Hospital_Star_Rating_range =CASE WHEN CAST(Clinic_Hospital_Star_Rating AS DECIMAL(3,2)) BETWEEN 0.1 AND 1.0 THEN '0.1 – 1.0' WHEN CAST(Clinic_Hospital_Star_Rating AS DECIMAL(3,2)) BETWEEN 1.1 AND 2.0 THEN '1.1 – 2.0' WHEN CAST(Clinic_Hospital_Star_Rating AS DECIMAL(3,2)) BETWEEN 2.1 AND 3.0 THEN '2.1 – 3.0' WHEN CAST(Clinic_Hospital_Star_Rating AS DECIMAL(3,2)) BETWEEN 3.1 AND 4.0 THEN '3.1 – 4.0' WHEN CAST(Clinic_Hospital_Star_Rating AS DECIMAL(3,2)) BETWEEN 4.1 AND 5.0 THEN '4.1 – 5.0' ELSE 'Undefined' end
+where  Clinic_Hospital_Star_Rating is not null ;
+
+update  healthcare.hc_raw 
+set Clinic_Hospital_Star_Rating_range ="Undefined" 
+where  Clinic_Hospital_Star_Rating is null ;
+
+update  healthcare.hc_raw 
+set Doctor_Star_Rating_range ="Undefined" 
+where  Doctor_Star_Rating is null ;
+
+
+
+update  healthcare.hc_raw 
+set raw_company_rank=null 
+where raw_company_rank is not null ;
+
+update  healthcare.hc_raw 
+set company_rank=null 
+where company_rank is not null ;
+
+
+update healthcare.hc_raw 
+set raw_people_rank=null 
+where raw_people_rank is not null ;
+
+update healthcare.hc_raw 
+set people_rank=null 
+where people_rank is not null ;
+
+select a.a1,a.b1 from infy_analysis.SPECIALITY_MAP A 
+join heaLTHCARE.hc_raw B 
+on a.a1=b.Google_Industry 
+where b.Speciality is null and a.b1 is not null ;
+
+select * from heaLTHCARE.hc_raw
+where  ;
+
+update  heaLTHCARE.hc_raw
+set Maternity_Services =1
+where Specialist_Services like "%maternity%" and Maternity_Services =0;
+
+update  heaLTHCARE.hc_raw
+set Emergency_Department =1
+where Specialist_Services like "%emergenc%" and Emergency_Department =0;
+
+
+update  healthcare.stg_hc_raw 
+set Maternity_Services =1
+where Specialist_Services like "%maternity%" and Maternity_Services =0;
+
+update  healthcare.stg_hc_raw 
+set Emergency_Department =1
+where Specialist_Services like "%emergenc%" and Emergency_Department =0;
+
+
+
+select * from heaLTHCARE.hc_raw
+where executive_flag =1;-- 1,963,233
+
+select * from heaLTHCARE.hc_raw
+where professional_flag =1;-- 3,583,918
+
+select * from heaLTHCARE.hc_raw
+where people_only_flag =1;-- 5,547,151
+
+select * from heaLTHCARE.hc_raw
+where people_only_flag =0;-- 119,728
+
+select "3583918" + "1963233" as su
+
+
+select distinct  Site_Type COLLATE utf8mb4_bin  from healthcare.hc_raw;  
+
+select distinct  Site_Category COLLATE utf8mb4_bin  from healthcare.hc_raw;  ;
+
+select distinct Location_Type COLLATE utf8mb4_bin  from healthcare.hc_raw;;
+
+select distinct Revenue_Range COLLATE utf8mb4_bin from  healthcare.hc_raw;
+
+select distinct Employee_Range COLLATE utf8mb4_bin   from healthcare.hc_raw;
+
+ select distinct Provider_Type COLLATE utf8mb4_bin  from healthcare.hc_raw;
+
+update healthcare.hc_raw
+set raw_company_rank=500
+where speciality is not null and Company_Phone_1 is not null  
+and Company_Email is not null  and Email_Work  is not null 
+and country in ("England", "Northern Ireland", "Scotland", "Wales");-- 41,843
+
+update healthcare.hc_raw
+set raw_company_rank=400
+where speciality is not null and Company_Phone_1 is not null  
+and Company_Email is not null  and Email_Work  is  null 
+and country in ("England", "Northern Ireland", "Scotland", "Wales");-- 122,067
+
+
+update healthcare.hc_raw
+set raw_company_rank=300
+where (raw_company_rank!=500 or raw_company_rank is null ) and speciality is not null 
+and (Company_Phone_1 is not null  or Company_Email is not null ) and Email_Work  is not  null 
+and country in ("England", "Northern Ireland", "Scotland", "Wales");-- 227,109
+
+update healthcare.hc_raw
+set raw_company_rank=200
+where (raw_company_rank!=400 or raw_company_rank is null ) and speciality is not null 
+and (Company_Phone_1 is not null  or Company_Email is not null ) and 
+Email_Work  is  null 
+and country in ("England", "Northern Ireland", "Scotland", "Wales");-- 227,109
+
+
+select healthcare.hc_raw.src_tag,count(*) from healthcare.hc_raw 
+group by healthcare.hc_raw.src_tag 
+
+update healthcare.hc_raw 
+set raw_company_rank =100
+where (raw_company_rank not in (500,400,300,200) or raw_company_rank is null ) and src_tag in ("GR","hsp");
+
+update healthcare.hc_raw 
+set raw_company_rank =50
+where (raw_company_rank not in (500,400,300,200,100) or raw_company_rank is null ) and src_tag ="594k_mr";
+
+update healthcare.hc_raw 
+set raw_company_rank =10
+where (raw_company_rank not in (500,400,300,200,100,50) or raw_company_rank is null ) ;
+
+
+update healthcare.hc_raw
+set raw_people_rank=500
+where speciality is not null and Company_Phone_1 is not null  
+and Company_Email is not null  and Email_Work  is not null 
+and country in ("England", "Northern Ireland", "Scotland", "Wales");-- 41,843
+
+
+
+update healthcare.hc_raw
+set raw_people_rank=400
+where speciality is not null and Company_Phone_1 is not null  
+and Email_Work  is not null and Company_Email is null
+and country in ("England", "Northern Ireland", "Scotland", "Wales");-- 28,398
+
+
+update healthcare.hc_raw
+set raw_people_rank=300
+where (raw_people_rank!=500 or raw_people_rank is null )  and speciality is not null
+and (Company_Phone_1 is not null or Email_Work is not null ) 
+and Company_Email is not null  
+and country in ("England", "Northern Ireland", "Scotland", "Wales");
+
+update healthcare.hc_raw
+set raw_people_rank=200
+where (raw_people_rank!=400 or raw_people_rank is null )  and speciality is not null
+and (Company_Phone_1 is not null or Email_Work  is not null ) 
+and Company_Email is null  
+and country in ("England", "Northern Ireland", "Scotland", "Wales");
+
+update healthcare.hc_raw 
+set raw_people_rank =100
+where (raw_people_rank not in (500,400,300,200) or raw_people_rank is null) and src_tag in ("GR","hsp");
+
+update healthcare.hc_raw 
+set raw_people_rank =50
+where (raw_people_rank not in (500,400,300,200,100) or raw_people_rank is null) and src_tag ="594k_mr";
+
+update healthcare.hc_raw 
+set raw_people_rank =10
+where (raw_people_rank not in (500,400,300,200,100,50) or raw_people_rank is null )  ;
+
+
+
+
+
+update healthcare.hc_raw
+set people_rank=raw_people_rank+((case when Registration_Body is not null then 1 else 0 end + case when  linkedin_url_1 is not null then 1 else 0 end +
+case when Years_Of_Experience is not null then 1 else 0 end + case when Role_Title is not null then 1 else 0 end + 
+case when Qualification is not null then 1 else 0 end + case when Language_Known is not null then 1 else 0 end + case when Sub_Specialties is not null then 1 else 0 end 
++ case when Specialist_Services is not null then 1 else 0 end +
+case when Address_Line1 is not null then 1 else 0 end )*(case when Registration_Body is not null then 1 else 0 end + case when  linkedin_url_1 is not null then 1 else 0 end +
+case when Years_Of_Experience is not null then 1 else 0 end + case when Role_Title is not null then 1 else 0 end + 
+case when Qualification is not null then 1 else 0 end + case when Language_Known is not null then 1 else 0 end + case when Sub_Specialties is not null then 1 else 0 end 
++ case when Specialist_Services is not null then 1 else 0 end +
+case when Address_Line1 is not null then 1 else 0 end )) +(case when x_url is not null then 1 else 0 end
++ case when Facebook_Url is not null then 1 else 0 end 
++ case when instagram_url is not null then 1 else 0 end + case when youtube_Url is not null then 1 else 0 end);
+
+
+
+update healthcare.hc_raw
+set  company_rank=raw_company_rank+((case when Specialist_Services is not null then 1 else 0 end + case when Speciality  is not null then 1 else 0 end + case when Bed_Count>0 then 1 else 0 end + 
+case when Critical_Care_Beds>0  then 1 else 0 end + case when Parking_Spaces=1 then 1 else 0 end + case when provider_type is not null then 1 else 0 end + case when Site_Type is not null then 1 else 0 end + 
+case when Google_Industry is not null then 1 else 0 end + case when Provider_Type is not null then 1 else 0 end +
+case when Address_Line1 is not null then 1 else 0 end + case when Full_Name is not null then 1 else 0 end  )*(case when Specialist_Services is not null then 1 else 0 end + case when Speciality  is not null then 1 else 0 end +
+case when Bed_Count>0 then 1 else 0 end + 
+case when Critical_Care_Beds>0  then 1 else 0 end + case when Parking_Spaces=1 then 1 else 0 end + case when provider_type is not null then 1 else 0 end + case when Site_Type is not null then 1 else 0 end + 
+case when Google_Industry is not null then 1 else 0 end + case when Provider_Type is not null then 1 else 0 end +
+case when Address_Line1 is not null then 1 else 0 end + case when Full_Name is not null then 1 else 0 end  ))+(
+case when x_url is not null then 1 else 0 end + case when Facebook_Url is not null then 1 else 0 end 
++ case when instagram_url is not null then 1 else 0 end + case when youtube_Url is not null then 1 else 0 end) ;
+
+
+
+select distinct Language_Known,trim(replace(Language_Known," And ",",")) from healthcare.hc_raw ;
+
+update healthcare.hc_raw 
+set Language_Known=trim(replace(Language_Known," And ",","))
+where Language_Known like "% and %";
+
+
+
+select * from healthcare.hc_raw 
+where Specialist_Services REGEXP '[^[:ascii:]]';
+
+
+
+
+
+update healthcare.hc_raw 
+set index_flag=null
+where index_flag=1 ;
+
+update healthcare.hc_raw 
+set index_flag=1
+where id=1 ;
+
+
+select distinct Revenue_Range COLLATE utf8mb4_bin,COUNT(*) from  healthcare.hc_raw 
+group by  Revenue_Range COLLATE utf8mb4_bin;
+
+update  healthcare.hc_raw 
+set Revenue_Range="1B+"
+where Revenue_Range COLLATE utf8mb4_bin="1b+";
+
+
+
+-- 
+-- create table healthcare.hc_raw_clone
+-- select * from healthcare.hc_raw ;
+
+
+
+select src_tag,count(*) from healthcare.hc_raw
+where Speciality is null
+group by src_tag ; 
+
+
+select * from healthcare.hc_raw;
+
+select Speciality,count(*) as total_people,
+sum(case when raw_Email_Work is not null and raw_Company_Phone_1 is not null then 1 else 0 end ) as with_email_and_phone_records_count ,
+sum(case when (raw_Email_Work is not null or raw_Company_Phone_1 is not null) then 1 else 0 end ) as with_email_or_phone_records_count ,
+sum(case when raw_Company_Phone_1 is not null then 1 else 0 end ) as with_phone_records_count ,
+sum(case when raw_Email_Work is not null then 1 else 0 end ) as with_email_records_count  
+from healthcare.hc_raw
+group by Speciality ;
+
+
+select qualification,count(*) as total_people,
+sum(case when raw_Email_Work is not null and raw_Company_Phone_1 is not null then 1 else 0 end ) as with_email_and_phone_records_count ,
+sum(case when (raw_Email_Work is not null or raw_Company_Phone_1 is not null) then 1 else 0 end ) as with_email_or_phone_records_count ,
+sum(case when raw_Company_Phone_1 is not null then 1 else 0 end ) as with_phone_records_count ,
+sum(case when raw_Email_Work is not null then 1 else 0 end ) as with_email_records_count  
+from healthcare.hc_raw
+group by qualification ;
+
+select * from healthcare.hc_raw
+where care_home_flag =1;
+
+
+select * from infy_analysis.health_care_phone_v1;
+
+select * from infy_analysis.health_care_cemail_v1;
+
+select * from infy_analysis.health_care_pemail_v1;
+
+
+
+
+update healthcare.hc_raw 
+set Specialist_Services=Speciality,INDEX_FLAG=2
+where CLINIC_FLAG=1 and Specialist_Services is null and Speciality is not null;
+
+
+alter table healthcare.hc_raw 
+add column raw_company_rank int after company_rank,
+add column raw_people_rank int after people_rank;
+
+update healthcare.hc_raw 
+set raw_company_rank=company_rank;
+
+update healthcare.hc_raw 
+set raw_people_rank=people_rank;
+
+
+
+select distinct raw_people_rank,raw_people_rank+(case when Registration_Body is not null then 1 else 0 end + case when  linkedin_url_1 is not null then 1 else 0 end +
+case when Years_Of_Experience is not null then 1 else 0 end + case when Role_Title is not null then 1 else 0 end + 
+case when Qualification is not null then 1 else 0 end + case when Language_Known is not null then 1 else 0 end + case when Sub_Specialties is not null then 1 else 0 end 
++ case when Specialist_Services is not null then 1 else 0 end +
+case when Address_Line1 is not null then 1 else 0 end )*(case when Registration_Body is not null then 1 else 0 end + case when  linkedin_url_1 is not null then 1 else 0 end +
+case when Years_Of_Experience is not null then 1 else 0 end + case when Role_Title is not null then 1 else 0 end + 
+case when Qualification is not null then 1 else 0 end + case when Language_Known is not null then 1 else 0 end + case when Sub_Specialties is not null then 1 else 0 end 
++ case when Specialist_Services is not null then 1 else 0 end +
+case when Address_Line1 is not null then 1 else 0 end ) +(
+case when x_url is not null then 1 else 0 end + case when Facebook_Url is not null then 1 else 0 end) as sum3 from  
+
+
+
+
+select * from healthcare.hc_raw
+where hospital_name="Only Orthodontics"
+
+
+
+select * from healthcare.hc_raw
+where full_name="Hannah Caldecott";
+
+
+select * from  healthcare.hc_raw
+where Speciality  ="Family And Community Medicine"
+
+select * from  healthcare.hc_raw
+where Hospital_Name="The Scott PracticeThe Scott Practice"
+
+
+select * from  healthcare.hc_raw
+where care_home_flag  =1 and company_only_flag =1;
+
+
+
+select company_rank,count(*) from  healthcare.hc_raw
+group by company_rank;
+
+
+
+update healthcare.hc_raw
+set clinic_flag =null
+where clinic_flag =1 and (care_home_flag =1 or Cardiology_flag =1 or hospital_flag=1);
+
+select * from healthcare.hc_raw
+where care_home_flag =1 and (clinic_flag =1 or Cardiology_flag =1 or hospital_flag=1);
+
+
+select * from healthcare.hc_raw
+where clinic_flag =1 and (care_home_flag =1 or Cardiology_flag =1 or hospital_flag=1);
+
+select * from healthcare.hc_raw
+where care_home_flag =1 and (clinic_flag =1 or Cardiology_flag =1 or hospital_flag=1);
+
+select * from healthcare.hc_raw
+where Cardiology_flag =1 and (clinic_flag =1 or care_home_flag =1 or hospital_flag=1);
+
+select * from healthcare.hc_raw
+where hospital_flag =1 and (clinic_flag =1 or care_home_flag =1 or Cardiology_flag=1);
+
+show full processlist ;
+
+-- 
+-- alter table healthcare.hc_raw
+-- add column Cardiology_flag int ,
+-- add index cardio(Cardiology_flag);
+
+select * from infy_analysis.hospital_3_sp
+
+
+update infy_analysis.sp_id a 
+join healthcare.hc_raw b 
+on a.id =b.id
+set b.Specialist_Services =a.output ;
+
+
+select b.Specialist_Services ,a.output  from infy_analysis.sp_id a 
+join healthcare.hc_raw b 
+on a.id =b.id;
+
+
+
+create table infy_analysis.sp_id
+select b.id ,a.output from  infy_analysis.hospital_3_sp a 
+join healthcare.hc_raw b 
+on a.Specialist_Services =b.Specialist_Services
+where b.Specialist_Services is not null
+group by b.id;
+
+
+
+
+alter table healthcare.hc_raw
+add fulltext index Specialist_Services_idx(Specialist_Services);
+
+alter table infy_analysis.hospital_3_sp
+add fulltext index output_idx(output);
+
+alter table infy_analysis.hospital_3_sp
+add fulltext index Specialist_Services_idx(Specialist_Services);
+
+University of PÃƒÆ’Ã‚Â©cs
+
+
+kill 857925;
+
+show full processlist ;
+
+update  healthcare.hc_raw 
+set Specialist_Services=REGEXP_REPLACE(Specialist_Services,'[^[:ascii:]]',"")
+where Specialist_Services REGEXP '[^[:ascii:]]';
+
+ss
+raw_Company_Phone_1
+
+
+select Hospital_Name  ,REGEXP_REPLACE(Hospital_Name   ,'[^[:ascii:]]',"") from healthcare.hc_raw 
+  where Hospital_Name REGEXP '[^[:ascii:]]' and Hospital_Name not like "f-%|%";
+select Site_Type  ,REGEXP_REPLACE(Site_Type   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Site_Type REGEXP '[^[:ascii:]]';
+select Site_Category  ,REGEXP_REPLACE(Site_Category   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Site_Category REGEXP '[^[:ascii:]]';
+select Full_Address  ,REGEXP_REPLACE(Full_Address   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Full_Address REGEXP '[^[:ascii:]]';
+select raw_address_Line1  ,REGEXP_REPLACE(raw_address_Line1   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where raw_address_Line1 REGEXP '[^[:ascii:]]';
+select raw_address_Line2  ,REGEXP_REPLACE(raw_address_Line2   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where raw_address_Line2 REGEXP '[^[:ascii:]]';
+select Address_Line1  ,REGEXP_REPLACE(Address_Line1   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Address_Line1 REGEXP '[^[:ascii:]]';
+select Address_Line2  ,REGEXP_REPLACE(Address_Line2   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Address_Line2 REGEXP '[^[:ascii:]]';
+select City_Town  ,REGEXP_REPLACE(City_Town   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where City_Town REGEXP '[^[:ascii:]]';
+select state  ,REGEXP_REPLACE(state   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where state REGEXP '[^[:ascii:]]';
+select zipcode  ,REGEXP_REPLACE(zipcode   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where zipcode REGEXP '[^[:ascii:]]';
+select Region  ,REGEXP_REPLACE(Region   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Region REGEXP '[^[:ascii:]]';
+select Country  ,REGEXP_REPLACE(Country   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Country REGEXP '[^[:ascii:]]';
+select Location_Type  ,REGEXP_REPLACE(Location_Type   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Location_Type REGEXP '[^[:ascii:]]';
+select raw_Company_Phone_1  ,REGEXP_REPLACE(raw_Company_Phone_1   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where raw_Company_Phone_1 REGEXP '[^[:ascii:]]';
+select raw_Company_Phone_2  ,REGEXP_REPLACE(raw_Company_Phone_2   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where raw_Company_Phone_2 REGEXP '[^[:ascii:]]';
+select Company_Phone_1  ,REGEXP_REPLACE(Company_Phone_1   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Company_Phone_1 REGEXP '[^[:ascii:]]';
+select Company_Phone_1_flag  ,REGEXP_REPLACE(Company_Phone_1_flag   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Company_Phone_1_flag REGEXP '[^[:ascii:]]';
+select Company_Phone_2  ,REGEXP_REPLACE(Company_Phone_2   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Company_Phone_2 REGEXP '[^[:ascii:]]';
+select Company_Phone_2_flag  ,REGEXP_REPLACE(Company_Phone_2_flag   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Company_Phone_2_flag REGEXP '[^[:ascii:]]';
+select raw_Company_fax_number  ,REGEXP_REPLACE(raw_Company_fax_number   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where raw_Company_fax_number REGEXP '[^[:ascii:]]';
+select Company_fax_number  ,REGEXP_REPLACE(Company_fax_number   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Company_fax_number REGEXP '[^[:ascii:]]';
+select Company_fax_number_flag  ,REGEXP_REPLACE(Company_fax_number_flag   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Company_fax_number_flag REGEXP '[^[:ascii:]]';
+select Website_Url  ,REGEXP_REPLACE(Website_Url   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Website_Url REGEXP '[^[:ascii:]]';
+select raw_Company_Email  ,REGEXP_REPLACE(raw_Company_Email   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where raw_Company_Email REGEXP '[^[:ascii:]]';
+select Company_Email  ,REGEXP_REPLACE(Company_Email   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Company_Email REGEXP '[^[:ascii:]]';
+select Company_Email_flag  ,REGEXP_REPLACE(Company_Email_flag   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Company_Email_flag REGEXP '[^[:ascii:]]';
+select Google_Industry  ,REGEXP_REPLACE(Google_Industry   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Google_Industry REGEXP '[^[:ascii:]]';
+select clinic_hospital_available_hours  ,REGEXP_REPLACE(clinic_hospital_available_hours   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where clinic_hospital_available_hours REGEXP '[^[:ascii:]]';
+select Clinic_Hospital_Reviews  ,REGEXP_REPLACE(Clinic_Hospital_Reviews   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Clinic_Hospital_Reviews REGEXP '[^[:ascii:]]';
+select Clinic_Hospital_Star_Rating  ,REGEXP_REPLACE(Clinic_Hospital_Star_Rating   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Clinic_Hospital_Star_Rating REGEXP '[^[:ascii:]]';
+select Clinic_Hospital_Star_Rating_range  ,REGEXP_REPLACE(Clinic_Hospital_Star_Rating_range   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Clinic_Hospital_Star_Rating_range REGEXP '[^[:ascii:]]';
+select Linkedin_Url  ,REGEXP_REPLACE(Linkedin_Url   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Linkedin_Url REGEXP '[^[:ascii:]]';
+select Facebook_Url  ,REGEXP_REPLACE(Facebook_Url   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Facebook_Url REGEXP '[^[:ascii:]]';
+select X_Url  ,REGEXP_REPLACE(X_Url   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where X_Url REGEXP '[^[:ascii:]]';
+select Employee_Size  ,REGEXP_REPLACE(Employee_Size   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Employee_Size REGEXP '[^[:ascii:]]';
+select Employee_Range  ,REGEXP_REPLACE(Employee_Range   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Employee_Range REGEXP '[^[:ascii:]]';
+select Revenue_Size  ,REGEXP_REPLACE(Revenue_Size   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Revenue_Size REGEXP '[^[:ascii:]]';
+select Revenue_Range  ,REGEXP_REPLACE(Revenue_Range   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Revenue_Range REGEXP '[^[:ascii:]]';
+select Provider_Name  ,REGEXP_REPLACE(Provider_Name   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Provider_Name REGEXP '[^[:ascii:]]';
+select Provider_Type  ,REGEXP_REPLACE(Provider_Type   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Provider_Type REGEXP '[^[:ascii:]]';
+select provider_Region  ,REGEXP_REPLACE(provider_Region   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where provider_Region REGEXP '[^[:ascii:]]';
+select Bed_Count  ,REGEXP_REPLACE(Bed_Count   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Bed_Count REGEXP '[^[:ascii:]]';
+select Bed_Count_Range  ,REGEXP_REPLACE(Bed_Count_Range   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Bed_Count_Range REGEXP '[^[:ascii:]]';
+select Critical_Care_Beds  ,REGEXP_REPLACE(Critical_Care_Beds   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Critical_Care_Beds REGEXP '[^[:ascii:]]';
+select critical_care_beds_range  ,REGEXP_REPLACE(critical_care_beds_range   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where critical_care_beds_range REGEXP '[^[:ascii:]]';
+select Theatres_Count  ,REGEXP_REPLACE(Theatres_Count   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Theatres_Count REGEXP '[^[:ascii:]]';
+select Theatres_Count_range  ,REGEXP_REPLACE(Theatres_Count_range   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Theatres_Count_range REGEXP '[^[:ascii:]]';
+select Emergency_Department  ,REGEXP_REPLACE(Emergency_Department   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Emergency_Department REGEXP '[^[:ascii:]]';
+select Maternity_Services  ,REGEXP_REPLACE(Maternity_Services   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Maternity_Services REGEXP '[^[:ascii:]]';
+select Specialist_Services  ,REGEXP_REPLACE(Specialist_Services   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Specialist_Services REGEXP '[^[:ascii:]]';
+select Parking_Spaces  ,REGEXP_REPLACE(Parking_Spaces   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Parking_Spaces REGEXP '[^[:ascii:]]';
+select parking_spaces_range  ,REGEXP_REPLACE(parking_spaces_range   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where parking_spaces_range REGEXP '[^[:ascii:]]';
+select Helipad_Flag  ,REGEXP_REPLACE(Helipad_Flag   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Helipad_Flag REGEXP '[^[:ascii:]]';
+select Incorporated_Date  ,REGEXP_REPLACE(Incorporated_Date   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Incorporated_Date REGEXP '[^[:ascii:]]';
+select Entity_Registration_Number  ,REGEXP_REPLACE(Entity_Registration_Number   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Entity_Registration_Number REGEXP '[^[:ascii:]]';
+select Entity_Registration_Body  ,REGEXP_REPLACE(Entity_Registration_Body   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Entity_Registration_Body REGEXP '[^[:ascii:]]';
+select Vat_Number  ,REGEXP_REPLACE(Vat_Number   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Vat_Number REGEXP '[^[:ascii:]]';
+select Full_Name  ,REGEXP_REPLACE(Full_Name   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Full_Name REGEXP '[^[:ascii:]]';
+select First_Name  ,REGEXP_REPLACE(First_Name   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where First_Name REGEXP '[^[:ascii:]]';
+select Last_Name  ,REGEXP_REPLACE(Last_Name   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Last_Name REGEXP '[^[:ascii:]]';
+select middle_Name  ,REGEXP_REPLACE(middle_Name   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where middle_Name REGEXP '[^[:ascii:]]';
+select Professional_Type  ,REGEXP_REPLACE(Professional_Type   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Professional_Type REGEXP '[^[:ascii:]]';
+select Role_Title  ,REGEXP_REPLACE(Role_Title   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Role_Title REGEXP '[^[:ascii:]]';
+select role_title_level  ,REGEXP_REPLACE(role_title_level   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where role_title_level REGEXP '[^[:ascii:]]';
+select role_title_priority  ,REGEXP_REPLACE(role_title_priority   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where role_title_priority REGEXP '[^[:ascii:]]';
+select role_title_function  ,REGEXP_REPLACE(role_title_function   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where role_title_function REGEXP '[^[:ascii:]]';
+select Speciality  ,REGEXP_REPLACE(Speciality   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Speciality REGEXP '[^[:ascii:]]';
+select Registration_Number  ,REGEXP_REPLACE(Registration_Number   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Registration_Number REGEXP '[^[:ascii:]]';
+select Registration_Body  ,REGEXP_REPLACE(Registration_Body   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Registration_Body REGEXP '[^[:ascii:]]';
+select License_Status  ,REGEXP_REPLACE(License_Status   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where License_Status REGEXP '[^[:ascii:]]';
+select Registration_Valid_Till  ,REGEXP_REPLACE(Registration_Valid_Till   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Registration_Valid_Till REGEXP '[^[:ascii:]]';
+select person_phone  ,REGEXP_REPLACE(person_phone   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where person_phone REGEXP '[^[:ascii:]]';
+select raw_Email_Work  ,REGEXP_REPLACE(raw_Email_Work   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where raw_Email_Work REGEXP '[^[:ascii:]]';
+select Email_Work  ,REGEXP_REPLACE(Email_Work   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Email_Work REGEXP '[^[:ascii:]]';
+select Email_Work_flag  ,REGEXP_REPLACE(Email_Work_flag   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Email_Work_flag REGEXP '[^[:ascii:]]';
+select linkedin_Url_1  ,REGEXP_REPLACE(linkedin_Url_1   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where linkedin_Url_1 REGEXP '[^[:ascii:]]';
+select taxonomy_code  ,REGEXP_REPLACE(taxonomy_code   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where taxonomy_code REGEXP '[^[:ascii:]]';
+select license_number  ,REGEXP_REPLACE(license_number   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where license_number REGEXP '[^[:ascii:]]';
+select Years_Of_Experience  ,REGEXP_REPLACE(Years_Of_Experience   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Years_Of_Experience REGEXP '[^[:ascii:]]';
+select Sub_Specialties  ,REGEXP_REPLACE(Sub_Specialties   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Sub_Specialties REGEXP '[^[:ascii:]]';
+select Clinical_Interests  ,REGEXP_REPLACE(Clinical_Interests   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Clinical_Interests REGEXP '[^[:ascii:]]';
+select Academic_Affiliations  ,REGEXP_REPLACE(Academic_Affiliations   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Academic_Affiliations REGEXP '[^[:ascii:]]';
+select Language_Known  ,REGEXP_REPLACE(Language_Known   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Language_Known REGEXP '[^[:ascii:]]';
+select Year_Completed  ,REGEXP_REPLACE(Year_Completed   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Year_Completed REGEXP '[^[:ascii:]]';
+select Qualification  ,REGEXP_REPLACE(Qualification   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Qualification REGEXP '[^[:ascii:]]';
+select Professional_Memberships  ,REGEXP_REPLACE(Professional_Memberships   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Professional_Memberships REGEXP '[^[:ascii:]]';
+select Doctor_Reviews  ,REGEXP_REPLACE(Doctor_Reviews   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Doctor_Reviews REGEXP '[^[:ascii:]]';
+select Doctor_Star_Rating  ,REGEXP_REPLACE(Doctor_Star_Rating   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Doctor_Star_Rating REGEXP '[^[:ascii:]]';
+select Doctor_Star_Rating_range  ,REGEXP_REPLACE(Doctor_Star_Rating_range   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Doctor_Star_Rating_range REGEXP '[^[:ascii:]]';
+select Appointment_Number  ,REGEXP_REPLACE(Appointment_Number   ,'[^[:ascii:]]',"") from healthcare.hc_raw  where Appointment_Number REGEXP '[^[:ascii:]]';
+
+
+
+select * from healthcare.hc_raw 
+where Hospital_Name ="The Institute Of Cancer Research"
+
+create table infy_analysis.sp_fill
+select Hospital_Name ,Speciality  from healthcare.hc_raw 
+where Specialist_Services is null and Speciality is not null
+and company_rank>500 and hospital_flag =1
+group by Hospital_Name
+having count(*)=1;
+
+
+update healthcare.hc_raw  a join 
+infy_analysis.sp_fill b 
+on a.Hospital_Name =b.Hospital_Name 
+set a.Specialist_Services=b.Speciality,index_flag=101
+where a.Specialist_Services is null and a.Speciality is not null
+and a.company_rank>500 and a.hospital_flag =1;
+
+
+
+
+drop table infy_analysis.health_care_phone_v1;
+
+create table infy_analysis.health_care_phone_v3
+select id,entity_id,Professional_Id ,case when raw_Company_Phone_1 is not null and Company_Phone_1_flag is not null then raw_Company_Phone_1 end as Company_Phone_1,
+case when raw_Company_Phone_2 is not null and Company_Phone_2_flag is not null then raw_Company_Phone_2 end as Company_Phone_2 ,
+case when raw_Company_fax_number is not null and Company_fax_number_flag is not null then raw_Company_fax_number end as Company_fax_number
+from healthcare.hc_raw ;
+ 
+
+drop table infy_analysis.health_care_cemail_v1;
+
+ create table infy_analysis.health_care_cemail_v3
+select id,entity_id,Professional_Id,raw_Company_Email  as Company_Email from healthcare.hc_raw ;
+
+
+drop table infy_analysis.health_care_pemail_v1;
+
+create table infy_analysis.health_care_pemail_v3
+select id ,entity_id,Professional_Id,raw_Email_Work as Email_Work  from healthcare.hc_raw ;
+
+drop table infy_analysis.health_care_phone_v1;
+drop table infy_analysis.health_care_cemail_v1;
+drop table infy_analysis.health_care_pemail_v1;
+
+rename table infy_analysis.health_care_phone_v3 to infy_analysis.health_care_phone_v1;
+rename table infy_analysis.health_care_cemail_v3 to infy_analysis.health_care_cemail_v1;
+rename table infy_analysis.health_care_pemail_v3 to infy_analysis.health_care_pemail_v1;
+
+
+select * from infy_analysis.health_care_phone_v1;
+select * from infy_analysis.health_care_cemail_v1;
+select * from infy_analysis.health_care_pemail_v1;
+
+
+select Site_Type ,count(*) from healthcare.hc_raw
+group by Site_Type 
+
+
+select id from healthcare.hc_raw
+where hospital_flag =1 and Maternity_Services =1 and company_only_flag =1 and  professional_flag=1;
+
+
+select id from healthcare.hc_raw
+where hospital_flag =1 and Maternity_Services =1 and company_only_flag =1 and executive_flag=1;
+
+
+
+
+select * from healthcare.hc_raw
+where hospital_flag=1 
+and company_only_flag =1
+order by company_rank desc 
+limit 200 ;
+
+select * from healthcare.hc_raw
+where clinic_flag=1
+and company_only_flag =1
+order by company_rank desc 
+limit 200 ;
+
+select * from healthcare.hc_raw
+where care_home_flag=1
+and company_only_flag =1
+order by company_rank desc 
+limit 200 ;
+
+
+
+select * from healthcare.hc_raw
+where raw_Company_Email is null and company_only_flag =1;
+
+
+
+
+
+select distinct Hospital_Name  from healthcare.hc_raw
+where  hospital_name in ("St Thomas’ Hospital", "Guy’s Hospital", "University College Hospital", "Addenbrooke’s Hospital", "St Bartholomew’s Hospital", "St Mary’s Hospital", "King’s College Hospital", "Royal London Hospital", "Great Ormond Street Hospital", "The Royal Marsden Hospital", "John Radcliffe Hospital", "Queen Elizabeth Hospital Birmingham", "Chelsea and Westminster Hospital", "Moorfields Eye Hospital", "Royal Papworth Hospital", "Royal Brompton Hospital", "University Hospital Southampton", "Bristol Royal Infirmary", "Freeman Hospital", "Glasgow Royal Infirmary", "Manchester Royal Infirmary", "Queen Elizabeth University Hospital", "Leeds General Infirmary", "Nottingham University Hospitals", "Sheffield Teaching Hospitals", "Norfolk and Norwich University Hospital", "University Hospital Coventry", "Royal Free Hospital", "Imperial College Healthcare NHS Trust", "Northwick Park Hospital", "Leicester Royal Infirmary", "Hull Royal Infirmary", "Southmead Hospital", "Aintree University Hospital", "Royal Preston Hospital", "James Cook University Hospital", "Royal Devon and Exeter Hospital", "Royal Sussex County Hospital", "Royal Victoria Infirmary", "University Hospital of Wales", "Morriston Hospital", "Royal Infirmary of Edinburgh", "Ninewells Hospital", "Aberdeen Royal Infirmary", "Royal Belfast Hospital for Sick Children", "Belfast City Hospital", "Antrim Area Hospital", "Ulster Hospital", "Princess Royal University Hospital", "Medway Maritime Hospital")

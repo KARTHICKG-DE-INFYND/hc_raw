@@ -709,11 +709,11 @@ where Employee_Range like "%,%" ;
 select distinct  employee_range from healthcare.stg_hc_raw;
 
 update  healthcare.stg_hc_raw
-set Employee_Range ="Uncategorized"
+set Employee_Range ="Uncategorised"
 where  Employee_Range is null ;
 
 update  healthcare.stg_hc_raw
-set revenue_Range ="Uncategorized"
+set revenue_Range ="Uncategorised"
 where  revenue_Range is null ;
 
  update healthcare.stg_hc_raw 
@@ -1173,6 +1173,7 @@ select id,entity_id,Professional_Id ,case when raw_Company_Phone_1 is not null a
 case when raw_Company_Phone_2 is not null and Company_Phone_2_flag is not null then raw_Company_Phone_2 end as Company_Phone_2 ,
 case when raw_Company_fax_number is not null and Company_fax_number_flag is not null then raw_Company_fax_number end as Company_fax_number
 from healthcare.hc_raw ;
+
  
 
 drop table infy_analysis.health_care_cemail_v1;
@@ -2137,10 +2138,6 @@ on a.Hospital_Name=b.Hospital_Name
 where a.zipcode =b.zipcode and a.rnk=1
 
 
-select id_b from infy_analysis.id_0101_v1;
-
-
-
 update infy_prod.do_not_contact a
 join healthcare.hc_raw  b
 on a.domain = b.website_url
@@ -2368,7 +2365,7 @@ update  healthcare.hc_raw
 set Company_fax_number=concat('+',SUBSTR(raw_Company_fax_number,1,2),'*******'),Company_fax_number_flag=1
 where raw_Company_fax_number is not null   ;
  
-
+show full processlist ;
 
 
 update  healthcare.hc_raw
@@ -2409,7 +2406,7 @@ set company_only_flag=0
 where (company_only_flag!=0 or company_only_flag is null );
  
 with cte as (
-select *,dense_rank() over(partition by Hospital_Name,zipcode order by people_exclude_flag desc ,executive_flag desc,professional_flag desc ,id) as rnk  from healthcare.hc_raw) 
+select *,dense_rank() over(partition by Hospital_Name,zipcode order by people_exclude_flag asc ,executive_flag desc,professional_flag desc ,id) as rnk  from healthcare.hc_raw) 
 update healthcare.hc_raw a 
 join cte
 on a.id =cte.id 
@@ -2512,95 +2509,200 @@ select distinct Employee_Range COLLATE utf8mb4_bin   from healthcare.hc_raw;
 
  select distinct Provider_Type COLLATE utf8mb4_bin  from healthcare.hc_raw;
 
-update healthcare.hc_raw
+update healthcare.hc_raw 
 set raw_company_rank=500
-where speciality is not null and Company_Phone_1 is not null  
+where Specialist_Services is not null and speciality is not null and Company_Phone_1 is not null  
 and Company_Email is not null  and Email_Work  is not null 
 and country in ("England", "Northern Ireland", "Scotland", "Wales");-- 41,843
 
-update healthcare.hc_raw
+update healthcare.hc_raw 
+set raw_company_rank=450
+where Specialist_Services is not null  and Company_Phone_1 is not null  
+and (raw_company_rank!=500  or raw_company_rank is null ) and 
+Company_Email is not null  and Email_Work  is not null 
+and country in ("England", "Northern Ireland", "Scotland", "Wales");-- 41,843
+
+update healthcare.hc_raw 
 set raw_company_rank=400
-where speciality is not null and Company_Phone_1 is not null  
+where Specialist_Services is not null and Company_Phone_1 is not null  
 and Company_Email is not null  and Email_Work  is  null 
 and country in ("England", "Northern Ireland", "Scotland", "Wales");-- 122,067
 
 
-update healthcare.hc_raw
+update healthcare.hc_raw 
 set raw_company_rank=300
-where (raw_company_rank!=500 or raw_company_rank is null ) and speciality is not null 
+where (raw_company_rank not in (450,500) or raw_company_rank is null ) and Specialist_Services is not null 
 and (Company_Phone_1 is not null  or Company_Email is not null ) and Email_Work  is not  null 
 and country in ("England", "Northern Ireland", "Scotland", "Wales");-- 227,109
 
-update healthcare.hc_raw
+update healthcare.hc_raw 
 set raw_company_rank=200
-where (raw_company_rank!=400 or raw_company_rank is null ) and speciality is not null 
+where (raw_company_rank!=400 or raw_company_rank is null ) and Specialist_Services is not null 
 and (Company_Phone_1 is not null  or Company_Email is not null ) and 
 Email_Work  is  null 
 and country in ("England", "Northern Ireland", "Scotland", "Wales");-- 227,109
 
-
-select healthcare.hc_raw.src_tag,count(*) from healthcare.hc_raw 
-group by healthcare.hc_raw.src_tag 
-
-update healthcare.hc_raw 
+update healthcare.hc_raw  
 set raw_company_rank =100
-where (raw_company_rank not in (500,400,300,200) or raw_company_rank is null ) and src_tag in ("GR","hsp");
+where (raw_company_rank not in (500,450,400,300,200) or raw_company_rank is null ) and src_tag in ("GR","hsp");
 
-update healthcare.hc_raw 
+update healthcare.hc_raw  
 set raw_company_rank =50
-where (raw_company_rank not in (500,400,300,200,100) or raw_company_rank is null ) and src_tag ="594k_mr";
+where (raw_company_rank not in (500,450,400,300,200,100) or raw_company_rank is null ) and src_tag ="594k_mr";
+
+update healthcare.hc_raw  
+set raw_company_rank =10
+where (raw_company_rank not in (500,450,400,300,200,100,50) or raw_company_rank is null ) ;
+
+
+
+
 
 update healthcare.hc_raw 
-set raw_company_rank =10
-where (raw_company_rank not in (500,400,300,200,100,50) or raw_company_rank is null ) ;
-
-
-update healthcare.hc_raw
 set raw_people_rank=500
+where Specialist_Services is not null and speciality is not null and Company_Phone_1 is not null  
+and Company_Email is not null  and Email_Work  is not null 
+and country in ("England", "Northern Ireland", "Scotland", "Wales");-- 41,843
+
+update healthcare.hc_raw 
+set raw_people_rank=450
 where speciality is not null and Company_Phone_1 is not null  
 and Company_Email is not null  and Email_Work  is not null 
 and country in ("England", "Northern Ireland", "Scotland", "Wales");-- 41,843
 
 
 
-update healthcare.hc_raw
+update healthcare.hc_raw 
 set raw_people_rank=400
 where speciality is not null and Company_Phone_1 is not null  
 and Email_Work  is not null and Company_Email is null
 and country in ("England", "Northern Ireland", "Scotland", "Wales");-- 28,398
 
 
-update healthcare.hc_raw
+update healthcare.hc_raw 
 set raw_people_rank=300
-where (raw_people_rank!=500 or raw_people_rank is null )  and speciality is not null
+where (raw_people_rank not in (450,500) or raw_people_rank is null )  and speciality is not null
 and (Company_Phone_1 is not null or Email_Work is not null ) 
 and Company_Email is not null  
 and country in ("England", "Northern Ireland", "Scotland", "Wales");
 
-update healthcare.hc_raw
+update healthcare.hc_raw 
 set raw_people_rank=200
 where (raw_people_rank!=400 or raw_people_rank is null )  and speciality is not null
 and (Company_Phone_1 is not null or Email_Work  is not null ) 
 and Company_Email is null  
 and country in ("England", "Northern Ireland", "Scotland", "Wales");
 
-update healthcare.hc_raw 
+update healthcare.hc_raw  
 set raw_people_rank =100
-where (raw_people_rank not in (500,400,300,200) or raw_people_rank is null) and src_tag in ("GR","hsp");
+where (raw_people_rank not in (500,450,400,300,200) or raw_people_rank is null) and src_tag in ("GR","hsp");
 
-update healthcare.hc_raw 
+update healthcare.hc_raw  
 set raw_people_rank =50
-where (raw_people_rank not in (500,400,300,200,100) or raw_people_rank is null) and src_tag ="594k_mr";
+where (raw_people_rank not in (500,450,400,300,200,100) or raw_people_rank is null) and src_tag ="594k_mr";
 
-update healthcare.hc_raw 
+update healthcare.hc_raw  
 set raw_people_rank =10
-where (raw_people_rank not in (500,400,300,200,100,50) or raw_people_rank is null )  ;
+where (raw_people_rank not in (500,450,400,300,200,100,50) or raw_people_rank is null )  ;
 
-
-
+update healthcare.hc_raw
+set raw_company_rank=700
+where (hospital_name like "%Alder Hey Childrens Hospital%" or 
+hospital_name like "%Bradford Royal Infirmary%" or 
+hospital_name like "%University Hospital Of Wales%" or 
+hospital_name like "%Chelsea And Westminster Hospital%" or 
+hospital_name like "%The Christie Nhs Foundation Trust%" or 
+hospital_name like "%Addenbrookes Hospital%" or 
+hospital_name like "%Epsom Hospital%" or 
+hospital_name like "%George Eliot Hospital%" or 
+hospital_name like "%Gloucestershire Royal Hospital%" or 
+hospital_name like "%Guys Hospital%" or 
+hospital_name like "%Hull Royal Infirmary%" or 
+hospital_name like "%St Marys Hospital%" or 
+hospital_name like "%Kings College Hospital%" or 
+hospital_name like "%Leeds General Infirmary%" or 
+hospital_name like "%Liverpool Heart And Chest Hospital%" or 
+hospital_name like "%Milton Keynes University Hospital%" or 
+hospital_name like "%Moorfields Eye Hospital%" or 
+hospital_name like "%Glasgow Royal Infirmary%" or 
+hospital_name like "%Royal Infirmary Of Edinburgh%" or 
+hospital_name like "%Alnwick Infirmary%" or 
+hospital_name like "%Nottingham City Hospital%" or 
+hospital_name like "%John Radcliffe Hospital%" or 
+hospital_name like "%Royal National Orthopaedic Hospital%" or 
+hospital_name like "%North Devon District Hospital%" or 
+hospital_name like "%Royal Free Hospital%" or 
+hospital_name like "%The Royal Marsden Hospital%" or 
+hospital_name like "%Royal United Hospital%" or 
+hospital_name like "%The James Cook University Hospital%" or 
+hospital_name like "%St Georges Hospital%" or 
+hospital_name like "%Northern General Hospital%" or 
+hospital_name like "%Sandwell General Hospital%" or 
+hospital_name like "%University College Hospital%" or 
+hospital_name like "%Good Hope Hospital%" or 
+hospital_name like "%University Hospital Coventry & Warwickshire%" or 
+hospital_name like "%Royal Bournemouth Hospital%" or 
+hospital_name like "%Queens Hospital%" or 
+hospital_name like "%Leicester General Hospital%" or 
+hospital_name like "%Worcestershire Royal Hospital%" or 
+hospital_name like "%York Hospital%" or 
+hospital_name like "%Royal Victoria Hospital%" or 
+hospital_name like "%Bristol Royal Infirmary%" or 
+hospital_name like "%Great Ormond Street Hospital For Children%" or 
+hospital_name like "%Royal Gwent Hospital%" or 
+hospital_name like "%Aberdeen Royal Infirmary%" or 
+hospital_name like "%Ninewells Hospital%" or 
+hospital_name like "%Northampton General Hospital%" or 
+hospital_name like "%Morriston Hospital%") and raw_company_rank=500;
 
 
 update healthcare.hc_raw
+set raw_company_rank=600
+where (hospital_name like "%Guy’s & St Thomas%" or hospital_name like "%University College%" or hospital_name like "%King’s College%" or 
+hospital_name like "%Imperial College Healthcare%" or hospital_name like "%Great Ormond Street%" or hospital_name like "%Royal Marsden%" 
+or hospital_name like "%Moorfields Eye%" or hospital_name like "%Chelsea & Westminster%" or hospital_name like "%St George’s University%"
+or hospital_name like "%Royal Free London%" or hospital_name like "%Addenbrooke’s%" or hospital_name like "%John Radcliffe%" or 
+hospital_name like "%Royal National Orthopaedic%" or hospital_name like "%Epsom & St Helier University%" or 
+hospital_name like "%Milton Keynes University%" or hospital_name like "%University Hospital%" or hospital_name like "%Royal Derby%" or
+hospital_name like "%Burton Hospital%" or hospital_name like "%Sandwell & West Birmingham%" or hospital_name like "%Sandwell%" or
+hospital_name like "%West Birmingham%" or hospital_name like "%Worcestershire Acute Hospital%" or hospital_name like "%Acute Hospital%" or
+hospital_name like "%Northampton General Hospital%" or hospital_name like "%General Hospital%" or hospital_name like "%George Eliot%" or
+hospital_name like "%The Christie%" or hospital_name like "%Liverpool Heart & Chest%" or hospital_name like "%Alder Hey Children%" or 
+hospital_name like "%Sheffield Teaching%" or hospital_name like "%Leeds Teaching%" or hospital_name like "%Hull University Teaching%" or
+hospital_name like "%York & Scarborough Teaching%" or hospital_name like "%Bradford Teaching%" or hospital_name like "%South Tees%" or 
+hospital_name like "%Northumbria Healthcare%" or hospital_name like "%Gloucestershire%" or hospital_name like "%Royal United%" or 
+hospital_name like "%Royal Devon University%" or hospital_name like "%Queen Elizabeth University%" OR hospital_name like "%Royal Infirmary%" or
+hospital_name like "%Ninewells Hospital%" OR hospital_name like "%Medical School%" OR hospital_name like "%Aberdeen Royal Infirmary%" OR 
+hospital_name like "%Western General%" OR hospital_name like "%Morriston%" OR hospital_name like "%Royal Gwent%" OR 
+hospital_name like "%Royal Victoria %" OR hospital_name like "%Belfast City%" or HOSPITAL_NAME LIKE "%London Clinic%" OR 
+HOSPITAL_NAME LIKE "%HCA Healthcare%" OR HOSPITAL_NAME LIKE "%Princess Grace Hospital%" OR HOSPITAL_NAME LIKE "%Harley Street Clinic%" OR 
+HOSPITAL_NAME LIKE "%King Edward VII’s Hospital%" OR HOSPITAL_NAME LIKE "%London Bridge Hospital%" OR HOSPITAL_NAME LIKE "%Lister Hospital%" or
+HOSPITAL_NAME LIKE "%Bupa Cromwell%" OR HOSPITAL_NAME LIKE "%The Wellington%" OR HOSPITAL_NAME LIKE "%OneWelbeck Clinic%" OR 
+HOSPITAL_NAME LIKE "%Chelsea Outpatient%" OR HOSPITAL_NAME LIKE "%The Dermatology Clinic%" OR HOSPITAL_NAME LIKE "%Chelsea & Westminster Health Clinic%" OR 
+HOSPITAL_NAME LIKE "%Chelsea Health Clinic%" OR HOSPITAL_NAME LIKE "%Westminster Health Clinic%" OR HOSPITAL_NAME LIKE "%London Orthopaedic Clinic%"
+OR HOSPITAL_NAME LIKE "%London Psychiatry Clinic%" OR HOSPITAL_NAME LIKE "%Barts Medical Clinic%" OR HOSPITAL_NAME LIKE "%West End Medical Clinic%" 
+or HOSPITAL_NAME LIKE "%London CLINIC%" OR HOSPITAL_NAME LIKE "%HCA Healthcare%" OR HOSPITAL_NAME LIKE "%The Harley Street%" 
+OR HOSPITAL_NAME LIKE "%King Edward VII’s Hospital%" OR HOSPITAL_NAME LIKE "%London Bridge Hospital%" OR HOSPITAL_NAME LIKE "%Lister Hospital (HCA)%" or
+HOSPITAL_NAME LIKE "%Bupa Cromwell Hospital%" OR HOSPITAL_NAME LIKE "%Wellington Hospital%" OR HOSPITAL_NAME LIKE "%OneWelbeck CLINIC%" OR 
+HOSPITAL_NAME LIKE "%Chelsea Outpatients%" OR HOSPITAL_NAME LIKE "%Dermatology Clinic%" OR HOSPITAL_NAME LIKE "%Chelsea & Westminster Health%" OR 
+HOSPITAL_NAME LIKE "%London Orthopaedic%" OR HOSPITAL_NAME LIKE "%London Psychiatry%" OR HOSPITAL_NAME LIKE "%Barts Medical%" OR 
+HOSPITAL_NAME LIKE "%West End Medical%" OR HOSPITAL_NAME LIKE "%BMI The Park Hospital%" OR HOSPITAL_NAME LIKE "%Nottingham City Hospital%" OR 
+HOSPITAL_NAME LIKE "%Bupa Midlands Orthopaedic%" OR HOSPITAL_NAME LIKE "%Derby CLINIC%" OR HOSPITAL_NAME LIKE "%Spire Parkway Hospital%" 
+OR HOSPITAL_NAME LIKE "%New Hall Hospital%" OR HOSPITAL_NAME LIKE "%Heart of England Private%" 
+OR HOSPITAL_NAME LIKE "%Warwickshire Clinic Health Centre%" OR HOSPITAL_NAME LIKE "%Orthopaedic CLINIC%"
+OR HOSPITAL_NAME LIKE "%Midlands Psychiatric%" OR HOSPITAL_NAME LIKE "%Spire Manchester Hospital%" 
+OR HOSPITAL_NAME LIKE "%Christie Private Care%" OR HOSPITAL_NAME LIKE "%Liverpool Orthopaedic%" OR HOSPITAL_NAME LIKE "%Alderley Edge Medical%" OR 
+HOSPITAL_NAME LIKE "%York Clinic for Women’s Health%" OR HOSPITAL_NAME LIKE "%Newcastle Private Health%" 
+OR HOSPITAL_NAME LIKE "%Leeds Medical & Diagnostic Centre%" OR HOSPITAL_NAME LIKE "%Bradford Health Medical%" or
+HOSPITAL_NAME LIKE "%Hull Private Clinic Network%" OR HOSPITAL_NAME LIKE "%Blackburn Specialist Shape%" OR HOSPITAL_NAME LIKE "%Bupa South West Orthopaedics%" OR HOSPITAL_NAME LIKE "%Spire Bristol Hospital%" OR HOSPITAL_NAME LIKE "%Royal United Private%" OR HOSPITAL_NAME LIKE "%South West Women’s Health%" OR HOSPITAL_NAME LIKE "%Bath Dental & Wellness%" OR HOSPITAL_NAME LIKE "%South West Dermatology%" OR HOSPITAL_NAME LIKE "%Edinburgh CLINIC%" OR HOSPITAL_NAME LIKE "%Glasgow Health Centre%" OR HOSPITAL_NAME LIKE "%Aberdeen Private%" OR HOSPITAL_NAME LIKE "%Scotland Orthopaedic & Sports%" OR HOSPITAL_NAME LIKE "%Cardiff Clinic & Diagnostics%" OR HOSPITAL_NAME LIKE "%Wales Sports Injury%" OR HOSPITAL_NAME LIKE "%North Wales Private Medical Centre%" OR HOSPITAL_NAME LIKE "%Belfast Health & Wellness%" or HOSPITAL_NAME LIKE "%Brendoncare%" OR HOSPITAL_NAME LIKE "%Life Story%" OR HOSPITAL_NAME LIKE "%Riseborough%" OR HOSPITAL_NAME LIKE "%Agincare%" OR HOSPITAL_NAME LIKE "%Advinia%" OR HOSPITAL_NAME LIKE "%SanctuarY%" OR HOSPITAL_NAME LIKE "%Oakhill%" OR HOSPITAL_NAME LIKE "%Signature Care%" OR HOSPITAL_NAME LIKE "%Care UK%" OR HOSPITAL_NAME LIKE "%Four Seasons%" OR HOSPITAL_NAME LIKE "%Anchor Hanover%" OR HOSPITAL_NAME LIKE "%Barchester%" OR HOSPITAL_NAME LIKE "%HC-One%" OR HOSPITAL_NAME LIKE "%Anchor Hanover%" OR HOSPITAL_NAME LIKE "%Bupa%" OR HOSPITAL_NAME LIKE "%Barts Heart Centre%" OR HOSPITAL_NAME LIKE "%Guy’s & St Thomas%" OR HOSPITAL_NAME LIKE "%Central London%" OR HOSPITAL_NAME LIKE "%Surrey cardiac units %" OR HOSPITAL_NAME LIKE "%One Heart Clinic%" OR HOSPITAL_NAME LIKE "%Spire Bristol%" OR HOSPITAL_NAME LIKE "%Private Cardiology %" OR HOSPITAL_NAME LIKE "%Bridge Clinic%" OR HOSPITAL_NAME LIKE "%Birmingham Heart%" OR HOSPITAL_NAME LIKE "%One Heart Clinic%" OR HOSPITAL_NAME LIKE "%Northern Heart Centre%" OR HOSPITAL_NAME LIKE "%Aintree Cardiac Centre%" OR HOSPITAL_NAME LIKE "%Aintree NHS Trust%" OR HOSPITAL_NAME LIKE "%Leeds Cardiology Network%" OR HOSPITAL_NAME LIKE "%Sheffield Cardiology Network%" OR HOSPITAL_NAME LIKE "%Western GeneraL%" OR HOSPITAL_NAME LIKE "%Royal Infirmary%" OR HOSPITAL_NAME LIKE "%Queen Elizabeth%" OR HOSPITAL_NAME LIKE "%University Hospital%" 
+OR HOSPITAL_NAME LIKE "%Morriston Cardiac Centre%" OR HOSPITAL_NAME LIKE "%Royal Victoria Hospital%" 
+OR HOSPITAL_NAME LIKE "%Belfast City Hospital%") and raw_company_rank=500;
+
+
+
+
+
+update healthcare.hc_raw 
 set people_rank=raw_people_rank+((case when Registration_Body is not null then 1 else 0 end + case when  linkedin_url_1 is not null then 1 else 0 end +
 case when Years_Of_Experience is not null then 1 else 0 end + case when Role_Title is not null then 1 else 0 end + 
 case when Qualification is not null then 1 else 0 end + case when Language_Known is not null then 1 else 0 end + case when Sub_Specialties is not null then 1 else 0 end 
@@ -2615,7 +2717,7 @@ case when Address_Line1 is not null then 1 else 0 end )) +(case when x_url is no
 
 
 
-update healthcare.hc_raw
+update healthcare.hc_raw 
 set  company_rank=raw_company_rank+((case when Specialist_Services is not null then 1 else 0 end + case when Speciality  is not null then 1 else 0 end + case when Bed_Count>0 then 1 else 0 end + 
 case when Critical_Care_Beds>0  then 1 else 0 end + case when Parking_Spaces=1 then 1 else 0 end + case when provider_type is not null then 1 else 0 end + case when Site_Type is not null then 1 else 0 end + 
 case when Google_Industry is not null then 1 else 0 end + case when Provider_Type is not null then 1 else 0 end +
@@ -2626,7 +2728,6 @@ case when Google_Industry is not null then 1 else 0 end + case when Provider_Typ
 case when Address_Line1 is not null then 1 else 0 end + case when Full_Name is not null then 1 else 0 end  ))+(
 case when x_url is not null then 1 else 0 end + case when Facebook_Url is not null then 1 else 0 end 
 + case when instagram_url is not null then 1 else 0 end + case when youtube_Url is not null then 1 else 0 end) ;
-
 
 
 select distinct Language_Known,trim(replace(Language_Known," And ",",")) from healthcare.hc_raw ;
@@ -2708,31 +2809,6 @@ select * from infy_analysis.health_care_pemail_v1;
 update healthcare.hc_raw 
 set Specialist_Services=Speciality,INDEX_FLAG=2
 where CLINIC_FLAG=1 and Specialist_Services is null and Speciality is not null;
-
-
-alter table healthcare.hc_raw 
-add column raw_company_rank int after company_rank,
-add column raw_people_rank int after people_rank;
-
-update healthcare.hc_raw 
-set raw_company_rank=company_rank;
-
-update healthcare.hc_raw 
-set raw_people_rank=people_rank;
-
-
-
-select distinct raw_people_rank,raw_people_rank+(case when Registration_Body is not null then 1 else 0 end + case when  linkedin_url_1 is not null then 1 else 0 end +
-case when Years_Of_Experience is not null then 1 else 0 end + case when Role_Title is not null then 1 else 0 end + 
-case when Qualification is not null then 1 else 0 end + case when Language_Known is not null then 1 else 0 end + case when Sub_Specialties is not null then 1 else 0 end 
-+ case when Specialist_Services is not null then 1 else 0 end +
-case when Address_Line1 is not null then 1 else 0 end )*(case when Registration_Body is not null then 1 else 0 end + case when  linkedin_url_1 is not null then 1 else 0 end +
-case when Years_Of_Experience is not null then 1 else 0 end + case when Role_Title is not null then 1 else 0 end + 
-case when Qualification is not null then 1 else 0 end + case when Language_Known is not null then 1 else 0 end + case when Sub_Specialties is not null then 1 else 0 end 
-+ case when Specialist_Services is not null then 1 else 0 end +
-case when Address_Line1 is not null then 1 else 0 end ) +(
-case when x_url is not null then 1 else 0 end + case when Facebook_Url is not null then 1 else 0 end) as sum3 from  
-
 
 
 
@@ -3027,7 +3103,123 @@ where raw_Company_Email is null and company_only_flag =1;
 
 
 
+select Site_Type,count(*) from healthcare.hc_raw 
+where Hospital_Name like "%clinic%" and clinic_flag =0
+group by Site_Type ;
 
+
+
+
+select * from healthcare.hc_raw
+group by Speciality,country ;
+
+with cte as (
+select id,DENSE_RANK() OVER(partition by WEBSITE_URL order by COMPANY_RANK desc ,Clinic_Hospital_Star_Rating desc, ID ) as RNK from healthcare.hc_raw
+where compANY_RANK >=500)
+update  cte a 
+join healthcare.hc_raw b 
+on a.id=b.id 
+set b.company_rank=b.company_rank*2,b.index_flag=5001
+where a.rnk=1;
 
 select distinct Hospital_Name  from healthcare.hc_raw
 where  hospital_name in ("St Thomas’ Hospital", "Guy’s Hospital", "University College Hospital", "Addenbrooke’s Hospital", "St Bartholomew’s Hospital", "St Mary’s Hospital", "King’s College Hospital", "Royal London Hospital", "Great Ormond Street Hospital", "The Royal Marsden Hospital", "John Radcliffe Hospital", "Queen Elizabeth Hospital Birmingham", "Chelsea and Westminster Hospital", "Moorfields Eye Hospital", "Royal Papworth Hospital", "Royal Brompton Hospital", "University Hospital Southampton", "Bristol Royal Infirmary", "Freeman Hospital", "Glasgow Royal Infirmary", "Manchester Royal Infirmary", "Queen Elizabeth University Hospital", "Leeds General Infirmary", "Nottingham University Hospitals", "Sheffield Teaching Hospitals", "Norfolk and Norwich University Hospital", "University Hospital Coventry", "Royal Free Hospital", "Imperial College Healthcare NHS Trust", "Northwick Park Hospital", "Leicester Royal Infirmary", "Hull Royal Infirmary", "Southmead Hospital", "Aintree University Hospital", "Royal Preston Hospital", "James Cook University Hospital", "Royal Devon and Exeter Hospital", "Royal Sussex County Hospital", "Royal Victoria Infirmary", "University Hospital of Wales", "Morriston Hospital", "Royal Infirmary of Edinburgh", "Ninewells Hospital", "Aberdeen Royal Infirmary", "Royal Belfast Hospital for Sick Children", "Belfast City Hospital", "Antrim Area Hospital", "Ulster Hospital", "Princess Royal University Hospital", "Medway Maritime Hospital")
+
+
+
+select * from  healthcare.hc_raw
+where Hospital_Name="Aintree University Hospital NHS Foundation Trust" and zipcode="L9 7AL"
+
+select company_rank,Hospital_Name ,zipcode,Bed_Count ,Clinic_Hospital_Star_Rating,company_only_flag,company_exclude_flag   from healthcare.hc_raw
+where Hospital_flag=1 
+order by company_rank desc,people_rank desc ;
+
+
+
+
+select * from  healthcare.hc_raw
+where src_tag="top50gr" and (hospital_name like "%Alder Hey Childrens Hospital%" or 
+hospital_name like "%Bradford Royal Infirmary%" or 
+hospital_name like "%University Hospital Of Wales%" or 
+hospital_name like "%Chelsea And Westminster Hospital%" or 
+hospital_name like "%The Christie Nhs Foundation Trust%" or 
+hospital_name like "%Addenbrookes Hospital%" or 
+hospital_name like "%Epsom Hospital%" or 
+hospital_name like "%George Eliot Hospital%" or 
+hospital_name like "%Gloucestershire Royal Hospital%" or 
+hospital_name like "%Guys Hospital%" or 
+hospital_name like "%Hull Royal Infirmary%" or 
+hospital_name like "%St Marys Hospital%" or 
+hospital_name like "%Kings College Hospital%" or 
+hospital_name like "%Leeds General Infirmary%" or 
+hospital_name like "%Liverpool Heart And Chest Hospital%" or 
+hospital_name like "%Milton Keynes University Hospital%" or 
+hospital_name like "%Moorfields Eye Hospital%" or 
+hospital_name like "%Glasgow Royal Infirmary%" or 
+hospital_name like "%Royal Infirmary Of Edinburgh%" or 
+hospital_name like "%Alnwick Infirmary%" or 
+hospital_name like "%Nottingham City Hospital%" or 
+hospital_name like "%John Radcliffe Hospital%" or 
+hospital_name like "%Royal National Orthopaedic Hospital%" or 
+hospital_name like "%North Devon District Hospital%" or 
+hospital_name like "%Royal Free Hospital%" or 
+hospital_name like "%The Royal Marsden Hospital%" or 
+hospital_name like "%Royal United Hospital%" or 
+hospital_name like "%The James Cook University Hospital%" or 
+hospital_name like "%St Georges Hospital%" or 
+hospital_name like "%Northern General Hospital%" or 
+hospital_name like "%Sandwell General Hospital%" or 
+hospital_name like "%University College Hospital%" or 
+hospital_name like "%Good Hope Hospital%" or 
+hospital_name like "%University Hospital Coventry & Warwickshire%" or 
+hospital_name like "%Royal Bournemouth Hospital%" or 
+hospital_name like "%Queens Hospital%" or 
+hospital_name like "%Leicester General Hospital%" or 
+hospital_name like "%Worcestershire Royal Hospital%" or 
+hospital_name like "%York Hospital%" or 
+hospital_name like "%Royal Victoria Hospital%" or 
+hospital_name like "%Bristol Royal Infirmary%" or 
+hospital_name like "%Great Ormond Street Hospital For Children%" or 
+hospital_name like "%Royal Gwent Hospital%" or 
+hospital_name like "%Aberdeen Royal Infirmary%" or 
+hospital_name like "%Ninewells Hospital%" or 
+hospital_name like "%Northampton General Hospital%" or 
+hospital_name like "%Morriston Hospital%");
+
+
+
+insert into infy_analysis.hc_comp_smp
+select distinct a.Hospital_Name ,a.zipcode 
+from healthcare.hc_raw a
+where exists (select 1 from healthcare.hc_raw b where a.Hospital_Name =b.Hospital_Name and a.zipcode =b.zipcode and a.company_rank!=company_rank)
+and a.id between 200001 and 300000
+
+call `infy_analysis`.`batch_update`();
+
+
+
+create table infy_analysis.hc_comp_smp1
+select distinct Hospital_Name,zipcode from infy_analysis.hc_comp_smp;
+
+
+select * from infy_analysis.hc_comp_smp1;
+
+
+
+select * 
+from healthcare.hc_raw a
+where exists (select 1 from healthcare.hc_raw b 
+where a.Hospital_Name =b.Hospital_Name and a.zipcode =b.zipcode and b.src_tag ="top50gr" and a.id!=b.id )
+
+
+
+
+select Country,count(*) from healthcare.hc_raw
+where country not in ("England", "Northern Ireland", "Scotland", "Wales","United States of America")
+group by Country;
+
+
+update healthcare.hc_raw
+set company_exclude_flag =1,index_flag=6000
+where Country in ("France", "Germany", "Italy", "Canada", "Spain", "United Arab Emirates", "Saudi Arabia", "Japan", "Switzerland", "Australia", "Republic Of Ireland", "Netherlands", "Belgium", "Bahrain", "Poland", "United Kingdom", "Austria", "India", "New Zealand", "Czech Republic", "Sweden", "South Africa", "Turkey", "Finland", "Brazil", "Ireland", "Netherland", "Portugal", "Qatar", "Denmark", "Hungary", "Norway", "Russia", "Kuwait", "Colombia", "Romania", "Bulgaria", "Greece", "Czechia", "Oman", "DE", "Croatia", "Israel", "China", "Indonesia", "Argentina", "Luxembourg", "Mexico", "Pakistan", "Malaysia", "UK", "Slovakia", "JP", "Bangladesh", "Philippines", "UM", "Chile", "Thailand", "CA", "Lebanon", "Singapore", "Serbia", "IT", "KR", "Peru", "Nepal", "Latvia", "GB", "Tunisia", "Hong Kong", "Uruguay", "Nederland", "Reunion", "United Kindom", "Egypt", "Vietnam", "Kenya", "Canda", "Cyprus", "Nigeria", "Ghana", "ES", "Jordan", "Iran", "Panama", "Franch", "Iceland", "MX", "Slovenia", "Bolivia", "Lithuania", "Ecuador", "Netheland", "Puerto Rico", "Tanzania", "IL", "South Korea", "Bangaladesh", "Costa Rica", "Morocco", "TR", "Algeria", "AU", "BE", "Ethiopia", "Georgia", "Uganda", "NZ", "Taiwan", "United Kingdom (Scotland)", "BH", "Karnataka", "Riyadh", "TH", "CH", "CU", "Iraq", "Lesotho", "PerÃº", "Sierra Leone", "Uzbekistan", "AE", "Armenia", "Austrelia", "CN", "Dubai", "El Salvador", "GR", "IN", "IQ", "Myanmar", "PK", "FR", "IS", "Kazakhstan", "KE", "Malta", "Paraguay", "SA", "Tajikistan", "The Netherlands", "United Arab Emirate", "Yemen", "AF", "Albania", "Cambodia", "CO", "DO", "EG", "HK", "IE", "Jammu And Kashmir", "Lahore District", "LB", "Madagascar", "Mauritius", "MT", "Namibia", "Nederlands", "NO", "PH", "PT", "QA", "RO", "SG", "Sudan", "TW", "Ukraine", "Venezuela", "Algerie", "AT", "Austraila", "Australia,", "Australian", "AX", "AZ", "BG", "Cameroon", "CR", "CS", "DK", "DM", "EC", "Estonia", "Eswatini", "Falkland Islands", "French Guiana", "Grenada", "HT", "IO", "Jharkhand", "JO", "KP", "KY", "Kyrgyzstan", "Libya", "LS", "Muscat", "NL", "North Macedonia", "Rajasthan", "RU", "RW",
+"SC", "SE", "Spian", "Suriname", "Uae", "UY", "VG", "ZA", "Zimbabwe");
